@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تعديل صفحتي | Weso Gaming</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070912">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Changa:wght@700;800&display=swap">
+<style>
+/* محرر صفحة اللينكات: بيعدّل links.json ويبني index.html ويحفظهم في جيت هاب بمفتاح صاحب البرنامج (متخزن في المتصفح بتاعه بس). */
+:root { --bg:#070912; --bg2:#0c0f1a; --panel:#111524; --panel2:#171c2e; --line:rgba(255,255,255,.08); --ink:#f4f2ee; --ink2:#b7bbcc; --muted:#7c8199;
+  --red:#e83535; --violet:#7c6cff; --pink:#ff3d7f; --green:#34d399; --gold:#ffb23e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: hidden; overflow-x: clip; }
+body { background: var(--bg); color: var(--ink); font-family: 'Cairo', 'Segoe UI', sans-serif; min-height: 100vh; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 18px; background: rgba(7,9,18,.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top h1 { margin: 0; font: 800 20px 'Changa', sans-serif; display: flex; align-items: center; gap: 10px; }
+.top h1 img { width: 30px; height: 30px; }
+.sp { flex: 1; }
+.status { font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 99px; background: rgba(255,255,255,.06); color: var(--ink2); display: inline-flex; align-items: center; gap: 7px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.status.ok { color: var(--green); background: rgba(52,211,153,.1); }
+.status.dirty { color: var(--gold); background: rgba(255,178,62,.1); }
+.status.busy { color: #9ec5ff; background: rgba(47,123,255,.12); }
+.status.busy::before { animation: bl 1s infinite; }
+.status.err { color: #ff8a8a; background: rgba(232,53,53,.12); }
+@keyframes bl { 50% { opacity: .2; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 12px; padding: 10px 16px; font-weight: 800; font-size: 14px; cursor: pointer; white-space: nowrap; text-decoration: none; }
+.btn.pri { background: linear-gradient(135deg, var(--violet), #9a5cff 55%, var(--pink)); color: #fff; box-shadow: 0 10px 26px -10px rgba(124,108,255,.9); }
+.btn.pri:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.btn.gh { background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+.btn.gh:hover { background: rgba(255,255,255,.1); }
+.btn.danger { background: rgba(232,53,53,.14); color: #ff9a9a; border: 1px solid rgba(232,53,53,.3); }
+.btn.sm { padding: 6px 10px; font-size: 13px; border-radius: 10px; }
+
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 0; }
+.main { padding: 20px 22px 120px; min-width: 0; max-width: 860px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 16px; min-width: 0; }
+.card h2 { margin: 0 0 4px; font-size: 17px; }
+.card .hint { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.full { grid-column: 1 / -1; }
+label.f { display: grid; gap: 5px; font-size: 13px; color: var(--muted); font-weight: 700; min-width: 0; }
+.in { width: 100%; min-width: 0; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg2); outline: none; transition: border-color .2s; }
+.in:focus { border-color: var(--violet); }
+.in.bad { border-color: var(--red); }
+.ltr { direction: ltr; text-align: left; }
+.prof { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.ava { position: relative; width: 96px; height: 96px; }
+.ava img { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--bg); box-shadow: 0 0 0 3px var(--violet); object-fit: cover; background: #000; }
+.ava label { position: absolute; bottom: -4px; left: -4px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--panel); background: var(--violet); cursor: pointer; display: grid; place-items: center; }
+.ava label svg { width: 15px; height: 15px; fill: #fff; }
+.ava input { display: none; }
+.chk { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink2); font-weight: 700; cursor: pointer; }
+
+.rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.row { border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); min-width: 0; transition: border-color .2s; }
+.row.open { border-color: rgba(124,108,255,.5); }
+.row.off .head { opacity: .5; }
+.head { display: flex; align-items: center; gap: 8px; padding: 9px 10px; min-width: 0; }
+.mv { display: grid; gap: 2px; flex: none; }
+.mv button { width: 28px; height: 20px; border: 0; border-radius: 6px; background: rgba(255,255,255,.06); color: var(--ink2); cursor: pointer; font-size: 11px; line-height: 1; padding: 0; }
+.mv button:hover { background: rgba(255,255,255,.14); color: #fff; }
+.mv button:disabled { opacity: .25; cursor: default; }
+.ri { width: 38px; height: 38px; flex: none; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 18%, transparent); }
+.ri svg { width: 20px; height: 20px; fill: var(--c); }
+.ri img { width: 24px; height: 24px; }
+.rt { flex: 1; min-width: 0; cursor: pointer; }
+.rt b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt small { display: block; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 99px; margin-inline-start: 6px; vertical-align: 2px; }
+.badge.hot { background: rgba(232,53,53,.2); color: #ff9a9a; }
+.badge.app { background: rgba(124,108,255,.22); color: #cfc8ff; }
+.ib { width: 34px; height: 34px; flex: none; border-radius: 10px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: var(--muted); }
+.ib:hover { background: rgba(255,255,255,.07); color: #fff; }
+.ib svg { width: 18px; height: 18px; fill: currentColor; }
+.sw { position: relative; width: 42px; height: 24px; flex: none; border-radius: 99px; background: rgba(255,255,255,.14); border: 0; cursor: pointer; transition: background .2s; }
+.sw::after { content: ""; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.sw.on { background: var(--green); }
+.sw.on::after { transform: translateX(-18px); }
+.body { display: none; padding: 4px 12px 14px; border-top: 1px solid var(--line); }
+.row.open .body { display: block; }
+.body .grid2 { margin-top: 10px; }
+.icons { display: flex; flex-wrap: wrap; gap: 6px; }
+.ic { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); cursor: pointer; display: grid; place-items: center; }
+.ic svg { width: 20px; height: 20px; fill: var(--ink2); }
+.ic img { width: 22px; height: 22px; }
+.ic.on { border-color: var(--violet); box-shadow: 0 0 0 2px rgba(124,108,255,.45); }
+.ic.on svg { fill: #fff; }
+.styles { display: flex; gap: 6px; flex-wrap: wrap; }
+.stl { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); cursor: pointer; font-weight: 700; font-size: 13px; }
+.stl.on { border-color: var(--violet); background: rgba(124,108,255,.18); color: #fff; }
+.colorrow { display: flex; align-items: center; gap: 8px; }
+.colorrow input[type=color] { width: 44px; height: 38px; border: 0; padding: 0; background: none; cursor: pointer; }
+.body .del { margin-top: 12px; }
+.add { margin-top: 10px; width: 100%; padding: 13px; border-radius: 14px; border: 1.5px dashed rgba(124,108,255,.5); background: rgba(124,108,255,.06); color: #cfc8ff; font-weight: 800; cursor: pointer; }
+.add:hover { background: rgba(124,108,255,.12); }
+
+.prev { position: sticky; top: 61px; height: calc(100vh - 61px); padding: 16px; border-inline-start: 1px solid var(--line); background: var(--bg2); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.prev .lbl { color: var(--muted); font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.phone { width: 330px; flex: 1; max-height: 700px; border-radius: 40px; padding: 10px; background: #000; box-shadow: 0 0 0 2px #262b3e, 0 30px 80px -20px rgba(0,0,0,.9), 0 0 60px -20px rgba(124,108,255,.5); }
+.phone iframe { width: 100%; height: 100%; border: 0; border-radius: 31px; background: #070912; }
+.close-prev, .open-prev { display: none; }
+
+.modal { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(0,0,0,.65); backdrop-filter: blur(4px); padding: 16px; overflow: auto; }
+.modal.on { display: grid; }
+.dlg { width: min(560px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+.dlg h3 { margin: 0 0 8px; font-size: 19px; }
+.dlg ol { margin: 10px 0 16px; padding-inline-start: 22px; color: var(--ink2); line-height: 1.9; font-size: 14.5px; }
+.dlg ol b { color: #fff; }
+.dlg code { direction: ltr; unicode-bidi: embed; background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 6px; color: #cfc8ff; }
+.dlg .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.warn { font-size: 13px; color: var(--ink2); background: rgba(255,178,62,.08); border: 1px solid rgba(255,178,62,.25); border-radius: 12px; padding: 10px 12px; margin-top: 12px; line-height: 1.8; }
+.msg { margin-top: 10px; font-weight: 800; font-size: 14px; min-height: 20px; }
+.msg.ok { color: var(--green); } .msg.err { color: #ff8a8a; }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; z-index: 60; background: #fff; color: #111; font-weight: 800; padding: 10px 16px; border-radius: 12px; transition: .25s; display: flex; gap: 12px; align-items: center; max-width: calc(100vw - 32px); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.toast button { border: 0; background: #111; color: #fff; border-radius: 8px; padding: 5px 10px; font-weight: 800; cursor: pointer; }
+.loading { padding: 60px 20px; text-align: center; color: var(--muted); }
+
+@media (max-width: 1050px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  .prev { display: none; }
+  .prev.show { display: flex; position: fixed; inset: 0; z-index: 40; height: auto; }
+  .prev.show .close-prev { display: inline-flex; }
+  .open-prev { display: inline-flex; position: fixed; bottom: 16px; left: 16px; z-index: 30; box-shadow: 0 10px 30px -6px rgba(0,0,0,.8); }
+  .phone { width: min(360px, 100%); }
+}
+@media (max-width: 640px) {
+  .top { padding: 10px 12px; }
+  .top h1 { font-size: 17px; }
+  .top .hide-sm { display: none; }
+  .main { padding: 14px 12px 110px; }
+  .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .prof { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .prof .grid2 { width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><img src="../../media/weso-logo.svg" alt="">تعديل صفحتي</h1>
+  <span class="status" id="status">بيحمّل…</span>
+  <div class="sp"></div>
+  <button class="btn gh sm hide-sm" id="discard" type="button" title="يرجّع اللي على الموقع دلوقتي">↺ رجّع اللي على الموقع</button>
+  <a class="btn gh sm" href="../" target="_blank" rel="noopener">↗ صفحتي</a>
+  <button class="btn gh sm" id="linkBtn" type="button">🔑 الربط</button>
+  <button class="btn pri" id="save" type="button" disabled>💾 احفظ وانشر</button>
+</header>
+
+<div class="wrap">
+  <main class="main" id="main"><div class="loading">بيحمّل بيانات صفحتك…</div></main>
+  <aside class="prev" id="prev">
+    <div class="lbl">معاينة حيّة لشكل صفحتك <button class="btn gh sm close-prev" id="closePrev" type="button">✕ قفل</button></div>
+    <div class="phone"><iframe id="frame" title="معاينة صفحتك" sandbox="allow-scripts"></iframe></div>
+  </aside>
+</div>
+<button class="btn pri open-prev" id="openPrev" type="button">👁 المعاينة</button>
+
+<!-- الربط بجيت هاب -->
+<div class="modal" id="linkModal">
+  <div class="dlg">
+    <h3>🔑 ربط المحرر بالموقع (مرة واحدة بس)</h3>
+    <p style="margin:0;color:var(--ink2);font-size:14px">عشان زرار "احفظ" يقدر يحدّث صفحتك، محتاج "مفتاح" من حسابك على جيت هاب. المفتاح ده بيتحفظ <b>في المتصفح ده بس</b>، ومحدش غيرك يقدر يشوفه.</p>
+    <ol>
+      <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>صفحة عمل مفتاح جديد</b></a> (وانت داخل على حسابك).</li>
+      <li>في <b>Token name</b> اكتب: <code>weso-links-editor</code></li>
+      <li>في <b>Expiration</b> اختار مدة (مثلًا سنة).</li>
+      <li>في <b>Repository access</b> اختار <b>Only select repositories</b> واختار <code>wesamtechno.github.io</code> بس.</li>
+      <li>في <b>Permissions</b> ← <b>Repository permissions</b> ← <b>Contents</b> اختار <b>Read and write</b>.</li>
+      <li>دوس <b>Generate token</b>، وانسخ المفتاح، والصقه هنا 👇</li>
+    </ol>
+    <label class="f">المفتاح<input class="in ltr" id="tokenIn" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></label>
+    <div class="msg" id="tokenMsg"></div>
+    <div class="acts">
+      <button class="btn pri" id="tokenSave" type="button">اختبر واحفظ</button>
+      <button class="btn danger" id="tokenForget" type="button">امسح المفتاح من المتصفح ده</button>
+      <button class="btn gh" id="tokenClose" type="button">قفل</button>
+    </div>
+    <div class="warn">⚠️ المفتاح ده زي الباسورد: ما تبعتوش لحد ولا تصوّره. ولو حسيت إنه اتسرّب، امسحه من <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">صفحة المفاتيح</a> واعمل واحد جديد.</div>
+  </div>
+</div>
+<div class="toast" id="toast"><span id="toastT"></span><button id="toastUndo" type="button" hidden>رجّعه</button></div>
+
+<script src="../render.js"></script>
+<script>
+(function () {
+  'use strict';
+  const OWNER = 'wesamtechno', REPO = 'wesamtechno.github.io', BRANCH = 'main', DIR = 'wesam/';
+  const API = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
+  const TOKEN_KEY = 'weso_links_token', DRAFT_KEY = 'weso_links_draft';
+  const { render, ICONS, ICON_NAMES, safeUrl, esc } = window.WesoLinks;
+  const $ = (s, r = document) => r.querySelector(s);
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  let saved = null;      // آخر نسخة على الموقع
+  let data = null;       // النسخة اللي بتتعدّل
+  let avatar = null;     // صورة جديدة {b64, ext, url}
+  let openIdx = -1, openSoc = -1, busy = false;
+
+  // ---------------- الحالة ----------------
+  const dirty = () => !!data && (JSON.stringify(data) !== JSON.stringify(saved) || !!avatar);
+  function setStatus(kind, text) { const s = $('#status'); s.className = 'status ' + kind; s.textContent = text; }
+  function refreshStatus() {
+    if (busy) return;
+    const d = dirty();
+    $('#save').disabled = !d;
+    setStatus(d ? 'dirty' : 'ok', d ? 'فيه تعديلات لسه ما اتحفظتش' : 'كله محفوظ');
+    if (d) store.set(DRAFT_KEY, JSON.stringify({ base: saved.updated, data })); else store.del(DRAFT_KEY);
+  }
+  addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  // ---------------- التحميل ----------------
+  async function load() {
+    try {
+      const r = await fetch('../links.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      saved = await r.json();
+    } catch (e) {
+      $('#main').innerHTML = '<div class="loading">⚠️ معرفتش أحمّل بيانات صفحتك. اتأكد من النت وجرّب تاني.</div>';
+      setStatus('err', 'مشكلة في التحميل'); return;
+    }
+    data = clone(saved);
+    const dr = store.get(DRAFT_KEY);
+    if (dr) {
+      try {
+        const d = JSON.parse(dr);
+        if (d.base === saved.updated && d.data && d.data.profile && Array.isArray(d.data.links) && Array.isArray(d.data.socials) && confirm('فيه تعديلات عملتها قبل كده وما اتحفظتش. ترجّعها؟')) data = d.data;
+        else store.del(DRAFT_KEY);
+      } catch (e) { store.del(DRAFT_KEY); }
+    }
+    build(); refreshStatus();
+  }
+
+  // ---------------- البناء ----------------
+  const iconSvg = (k) => k === 'weso' ? '<img src="../../media/weso-logo.svg" alt="">' : `<svg viewBox="0 0 24 24"><path d="${ICONS[k] || ICONS.link}"/></svg>`;
+  function build() {
+    const p = data.profile;
+    $('#main').innerHTML = `
+      <section class="card">
+        <h2>البيانات</h2><p class="hint">اسمك وصورتك والجملة اللي تحت اسمك.</p>
+        <div class="prof">
+          <div class="ava"><img id="avaImg" src="../${esc(p.avatar || 'avatar.webp')}?v=${esc(p.avatarV || 1)}" alt=""><label title="غيّر الصورة"><svg viewBox="0 0 24 24"><path d="M3 17.3V21h3.8L17.8 9.9l-3.7-3.7L3 17.3ZM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7L20.7 7Z"/></svg><input type="file" id="avaIn" accept="image/*"></label></div>
+          <div class="grid2">
+            <label class="f">الاسم<input class="in" data-p="name" maxlength="40" value="${esc(p.name)}"></label>
+            <label class="f">اليوزر (من غير @)<input class="in ltr" data-p="handle" maxlength="40" value="${esc(p.handle || '')}"></label>
+            <label class="f full">الجملة اللي تحت اسمك<input class="in" data-p="bio" maxlength="90" value="${esc(p.bio || '')}"></label>
+            <label class="chk full"><input type="checkbox" data-p="verified" ${p.verified !== false ? 'checked' : ''}> علامة التوثيق الزرقا</label>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>الزراير الكبيرة</h2><p class="hint">دوس على أي زرار عشان تعدّله. الأسهم ↑↓ بتغيّر الترتيب، والمفتاح بيخفيه أو يظهّره.</p>
+        <div class="rows" id="rows"></div>
+        <button class="add" id="addLink" type="button">+ زوّد زرار جديد</button>
+      </section>
+      <section class="card">
+        <h2>أيقونات "تابعني"</h2><p class="hint">الأيقونات الصغيرة اللي تحت الزراير.</p>
+        <label class="f" style="margin-bottom:12px">عنوان القسم<input class="in" id="followTitle" maxlength="40" value="${esc(data.followTitle || '')}"></label>
+        <div class="rows" id="socs"></div>
+        <button class="add" id="addSoc" type="button">+ زوّد أيقونة</button>
+      </section>`;
+    // البيانات
+    $('#main').querySelectorAll('[data-p]').forEach((el) => el.addEventListener('input', () => {
+      p[el.dataset.p] = el.type === 'checkbox' ? el.checked : (el.dataset.p === 'handle' ? el.value.replace(/^@/, '').trim() : el.value);
+      changed(false);
+    }));
+    $('#followTitle').addEventListener('input', (e) => { data.followTitle = e.target.value; changed(false); });
+    $('#avaIn').addEventListener('change', onAvatar);
+    $('#addLink').addEventListener('click', () => {
+      data.links.push({ title: 'زرار جديد', sub: '', url: 'https://', icon: 'link', color: '#7c6cff', style: '', on: true });
+      openIdx = data.links.length - 1; changed(true);
+      setTimeout(() => { const r = $('#rows').lastElementChild; r && r.scrollIntoView({ behavior: 'smooth', block: 'center' }); const t = r && r.querySelector('[data-k=title]'); t && t.select(); }, 60);
+    });
+    $('#addSoc').addEventListener('click', () => {
+      data.socials.push({ icon: 'link', label: '', url: 'https://', color: '#ffffff', on: true });
+      openSoc = data.socials.length - 1; changed(true);
+    });
+    renderRows(); renderSocs(); preview();
+  }
+
+  function rowHead(item, i, n, kind) {
+    const isLink = kind === 'link';
+    const badge = item.style === 'hot' ? '<span class="badge hot">مميّز</span>' : item.style === 'app' ? '<span class="badge app">برنامج</span>' : '';
+    const title = isLink ? esc(item.title || '(من غير اسم)') + badge : esc(item.label || ICON_NAMES[item.icon] || 'أيقونة');
+    const sub = isLink ? esc(item.sub || item.url) : esc(item.url);
+    return `<div class="head">
+      <div class="mv"><button type="button" data-a="up" ${i === 0 ? 'disabled' : ''} title="لفوق">▲</button><button type="button" data-a="down" ${i === n - 1 ? 'disabled' : ''} title="لتحت">▼</button></div>
+      <span class="ri" style="--c:${esc(item.color || '#7c6cff')}">${iconSvg(item.icon)}</span>
+      <span class="rt" data-a="toggle"><b>${title}</b><small class="${isLink ? '' : 'ltr'}">${sub}</small></span>
+      <button class="ib" type="button" data-a="toggle" title="تعديل"><svg viewBox="0 0 24 24"><path d="M3 17.3V21h3.8L17.8 9.9l-3.7-3.7L3 17.3ZM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7L20.7 7Z"/></svg></button>
+      <button class="sw ${item.on !== false ? 'on' : ''}" type="button" data-a="on" title="يظهر ولا لأ" aria-label="يظهر ولا لأ"></button>
+    </div>`;
+  }
+  function iconPicker(cur, allowWeso) {
+    return '<div class="icons">' + Object.keys(ICON_NAMES).filter((k) => allowWeso || k !== 'weso').map((k) =>
+      `<button type="button" class="ic ${k === cur ? 'on' : ''}" data-icon="${k}" title="${esc(ICON_NAMES[k])}">${iconSvg(k)}</button>`).join('') + '</div>';
+  }
+  function renderRows() {
+    const n = data.links.length;
+    $('#rows').innerHTML = data.links.map((l, i) => `
+      <div class="row ${i === openIdx ? 'open' : ''} ${l.on === false ? 'off' : ''}" data-i="${i}">
+        ${rowHead(l, i, n, 'link')}
+        <div class="body">
+          <div class="grid2">
+            <label class="f">اسم الزرار<input class="in" data-k="title" maxlength="60" value="${esc(l.title)}"></label>
+            <label class="f">كلمة جنب الاسم (اختياري)<input class="in" data-k="tag" maxlength="16" value="${esc(l.tag || '')}" placeholder="مثلًا: جديد"></label>
+            <label class="f full">الكلام اللي تحت الاسم (اختياري)<input class="in" data-k="sub" maxlength="80" value="${esc(l.sub || '')}" placeholder="مثلًا: weso.live/youtube"></label>
+            <label class="f full">اللينك<input class="in ltr ${safeUrl(l.url) === '#' ? 'bad' : ''}" data-k="url" value="${esc(l.url)}" placeholder="https://..."></label>
+            <div class="f full">الأيقونة${iconPicker(l.icon, true)}</div>
+            <div class="f">الشكل<div class="styles">
+              <button type="button" class="stl ${!l.style ? 'on' : ''}" data-style="">عادي</button>
+              <button type="button" class="stl ${l.style === 'hot' ? 'on' : ''}" data-style="hot">مميّز أحمر</button>
+              <button type="button" class="stl ${l.style === 'app' ? 'on' : ''}" data-style="app">بألوان البرنامج</button></div></div>
+            <label class="f">لون الخط الجانبي<div class="colorrow"><input type="color" data-k="color" value="${esc(/^#[0-9a-f]{6}$/i.test(l.color) ? l.color : '#7c6cff')}"><span style="color:var(--muted);font-size:12px">${l.style ? '(الزرار المميّز ليه لونه)' : ''}</span></div></label>
+          </div>
+          <button class="btn danger sm del" type="button" data-a="del">🗑 امسح الزرار ده</button>
+        </div>
+      </div>`).join('');
+  }
+  function renderSocs() {
+    const n = data.socials.length;
+    $('#socs').innerHTML = data.socials.map((s, i) => `
+      <div class="row ${i === openSoc ? 'open' : ''} ${s.on === false ? 'off' : ''}" data-i="${i}">
+        ${rowHead(s, i, n, 'soc')}
+        <div class="body">
+          <div class="grid2">
+            <label class="f">الاسم (بيظهر لما تقف عليها)<input class="in" data-k="label" maxlength="40" value="${esc(s.label || '')}"></label>
+            <label class="f">اللون<div class="colorrow"><input type="color" data-k="color" value="${esc(/^#[0-9a-f]{6}$/i.test(s.color) ? s.color : '#ffffff')}"></div></label>
+            <label class="f full">اللينك<input class="in ltr ${safeUrl(s.url) === '#' ? 'bad' : ''}" data-k="url" value="${esc(s.url)}" placeholder="https://..."></label>
+            <div class="f full">الأيقونة${iconPicker(s.icon, false)}</div>
+          </div>
+          <button class="btn danger sm del" type="button" data-a="del">🗑 امسح الأيقونة دي</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // أحداث الصفوف (للزراير والأيقونات بنفس الطريقة)
+  function wireList(sel, list, getOpen, setOpen, rerender, what) {
+    const root = $('#main');
+    root.addEventListener('click', (e) => {
+      const box = e.target.closest(sel + ' > .row'); if (!box) return;
+      const i = +box.dataset.i, arr = list(), it = arr[i];
+      const a = e.target.closest('[data-a]'); const ic = e.target.closest('[data-icon]'); const st = e.target.closest('[data-style]');
+      if (ic) { it.icon = ic.dataset.icon; changed(true); return; }
+      if (st) { it.style = st.dataset.style; changed(true); return; }
+      if (!a) return;
+      const act = a.dataset.a;
+      if (act === 'toggle') { setOpen(getOpen() === i ? -1 : i); rerender(); return; }
+      if (act === 'on') { it.on = it.on === false; changed(true); return; }
+      if (act === 'up' && i > 0) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; if (getOpen() === i) setOpen(i - 1); changed(true); return; }
+      if (act === 'down' && i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; if (getOpen() === i) setOpen(i + 1); changed(true); return; }
+      if (act === 'del') {
+        const [gone] = arr.splice(i, 1); setOpen(-1); changed(true);
+        toast(what + ' اتمسح', () => { arr.splice(i, 0, gone); changed(true); });
+      }
+    });
+    root.addEventListener('input', (e) => {
+      const box = e.target.closest(sel + ' > .row'); const k = e.target.dataset && e.target.dataset.k;
+      if (!box || !k) return;
+      const it = list()[+box.dataset.i]; it[k] = e.target.value;
+      if (k === 'url') e.target.classList.toggle('bad', safeUrl(it.url) === '#');
+      // نحدّث العنوان اللي فوق من غير ما نعيد بناء الخانة اللي بيكتب فيها
+      const head = box.querySelector('.head .rt');
+      if (head && (k === 'title' || k === 'sub' || k === 'url' || k === 'label')) {
+        head.querySelector('b').firstChild.textContent = sel === '#rows' ? (it.title || '(من غير اسم)') : (it.label || ICON_NAMES[it.icon] || 'أيقونة');
+        head.querySelector('small').textContent = sel === '#rows' ? (it.sub || it.url) : it.url;
+      }
+      if (k === 'color') box.querySelector('.ri').style.setProperty('--c', it.color);
+      changed(false);
+    });
+  }
+
+  function changed(rebuildLists) {
+    if (rebuildLists) { renderRows(); renderSocs(); }
+    preview(); refreshStatus();
+  }
+
+  // ---------------- المعاينة ----------------
+  let pv;
+  function preview() {
+    clearTimeout(pv);
+    pv = setTimeout(() => {
+      let html = render(data).replace('<head>', '<head><base href="' + new URL('../', location.href).href + '">');
+      if (avatar) html = html.replace(/<img src="avatar\.[a-z]+\?v=[^"]*"/, '<img src="' + avatar.url + '"');
+      // المعاينة معزولة تمامًا عن المحرر (ما تقدرش توصل للمفتاح)
+      html = html.replace('<body>', '<body class="shown">');
+      $('#frame').srcdoc = html;
+    }, 180);
+  }
+  $('#openPrev').addEventListener('click', () => $('#prev').classList.add('show'));
+  $('#closePrev').addEventListener('click', () => $('#prev').classList.remove('show'));
+
+  // ---------------- الصورة ----------------
+  function onAvatar(e) {
+    const file = e.target.files && e.target.files[0]; if (!file) return;
+    if (file.size > 15 * 1024 * 1024) { toast('الصورة كبيرة أوي (أكتر من 15 ميجا)'); return; }
+    const img = new Image();
+    img.onload = () => {
+      const S = 360, c = document.createElement('canvas'); c.width = c.height = S;
+      const g = c.getContext('2d'), m = Math.min(img.width, img.height);
+      g.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+      let url = c.toDataURL('image/webp', 0.9), ext = 'webp';
+      if (!url.startsWith('data:image/webp')) { url = c.toDataURL('image/png'); ext = 'png'; }
+      avatar = { url, ext, b64: url.split(',')[1] };
+      $('#avaImg').src = url; URL.revokeObjectURL(img.src); preview(); refreshStatus();
+    };
+    img.onerror = () => toast('معرفتش أفتح الصورة دي');
+    img.src = URL.createObjectURL(file);
+  }
+
+  // ---------------- جيت هاب ----------------
+  const token = () => store.get(TOKEN_KEY) || '';
+  async function gh(path, opts = {}) {
+    const r = await fetch(API + path, Object.assign({}, opts, { headers: Object.assign({ Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, opts.body ? { 'Content-Type': 'application/json' } : {}) }));
+    if (!r.ok) { const err = new Error('GitHub ' + r.status); err.status = r.status; throw err; }
+    return r.status === 204 ? null : r.json();
+  }
+  const b64utf8 = (s) => { const bytes = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+
+  function validate() {
+    for (const l of data.links) {
+      if (!String(l.title || '').trim()) return 'فيه زرار من غير اسم.';
+      if (safeUrl(l.url) === '#' || /^https?:\/\/?$/i.test(l.url)) return 'لينك الزرار "' + l.title + '" مش مظبوط. لازم يبدأ بـ https://';
+    }
+    for (const s of data.socials) if (safeUrl(s.url) === '#' || /^https?:\/\/?$/i.test(s.url)) return 'لينك أيقونة "' + (s.label || s.icon) + '" مش مظبوط.';
+    if (!String(data.profile.name || '').trim()) return 'اكتب اسمك.';
+    return '';
+  }
+
+  async function save() {
+    const bad = validate(); if (bad) { toast('⚠️ ' + bad); return; }
+    if (!token()) { openLink(); return; }
+    busy = true; $('#save').disabled = true; setStatus('busy', 'بيحفظ…');
+    try {
+      // نتأكد إن محدش عدّل الصفحة من مكان تاني
+      const cur = await gh('/contents/' + DIR + 'links.json?ref=' + BRANCH);
+      const remote = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(cur.content.replace(/\n/g, '')), (c) => c.charCodeAt(0))));
+      if (remote.updated !== saved.updated && !confirm('الصفحة اتعدّلت من مكان تاني بعد ما فتحت المحرر. لو كمّلت، تعديلاتك هتمسح التعديل التاني. تكمّل؟')) throw Object.assign(new Error('cancel'), { cancel: true });
+      const out = clone(data);
+      out.updated = new Date().toISOString();
+      if (avatar) { out.profile.avatar = 'avatar.' + avatar.ext; out.profile.avatarV = (out.profile.avatarV || 1) + 1; }
+      const ref = await gh('/git/ref/heads/' + BRANCH);
+      const head = await gh('/git/commits/' + ref.object.sha);
+      const tree = [
+        { path: DIR + 'links.json', mode: '100644', type: 'blob', content: JSON.stringify(out, null, 2) + '\n' },
+        { path: DIR + 'index.html', mode: '100644', type: 'blob', content: render(out) },
+      ];
+      if (avatar) {
+        const blob = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: avatar.b64, encoding: 'base64' }) });
+        tree.push({ path: DIR + 'avatar.' + avatar.ext, mode: '100644', type: 'blob', sha: blob.sha });
+      }
+      const t = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
+      const c = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Links page: edit from weso.live/wesam/edit', tree: t.sha, parents: [ref.object.sha] }) });
+      await gh('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
+      saved = out; data = clone(out); avatar = null; store.del(DRAFT_KEY);
+      busy = false; build(); setStatus('busy', 'اتحفظ ✓ بيتنشر على الموقع…'); $('#save').disabled = true;
+      waitLive(out.updated);
+    } catch (e) {
+      busy = false; refreshStatus();
+      if (e.cancel) return;
+      if (e.status === 404) toast('⚠️ ملف الصفحة مش موجود على الموقع، أو المفتاح مالوش صلاحية على الموقع ده.');
+      else if (e.status === 401 || e.status === 403) { toast('⚠️ المفتاح مش شغال أو مالوش صلاحية. اعمل الربط تاني.'); openLink(); }
+      else if (e.status === 409 || e.status === 422) toast('⚠️ حصل تعارض مع تعديل تاني. جرّب تحفظ تاني.');
+      else toast('⚠️ الحفظ ما نجحش. اتأكد من النت وجرّب تاني.');
+    }
+  }
+  async function waitLive(stamp) {
+    for (let i = 0; i < 40; i++) {
+      await new Promise((r) => setTimeout(r, 6000));
+      if (dirty()) return;
+      try {
+        const r = await fetch('../links.json?t=' + Date.now(), { cache: 'no-store' });
+        if (r.ok && (await r.json()).updated === stamp) { setStatus('ok', '✓ بقت على الموقع'); toast('✓ صفحتك اتحدّثت على weso.live/wesam'); return; }
+      } catch (e) {}
+    }
+    if (!dirty()) setStatus('ok', 'اتحفظ ✓ (الموقع بياخد دقيقة أو اتنين)');
+  }
+  $('#save').addEventListener('click', save);
+  $('#discard').addEventListener('click', () => {
+    if (!dirty() || confirm('ترجّع الصفحة زي ما هي على الموقع وتمسح تعديلاتك؟')) { data = clone(saved); avatar = null; openIdx = openSoc = -1; store.del(DRAFT_KEY); build(); refreshStatus(); }
+  });
+  addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (!$('#save').disabled) save(); } });
+
+  // ---------------- نافذة الربط ----------------
+  function openLink() { $('#tokenIn').value = ''; $('#tokenMsg').textContent = token() ? '✓ فيه مفتاح محفوظ في المتصفح ده.' : ''; $('#tokenMsg').className = 'msg ok'; $('#linkModal').classList.add('on'); }
+  $('#linkBtn').addEventListener('click', openLink);
+  $('#tokenClose').addEventListener('click', () => $('#linkModal').classList.remove('on'));
+  $('#tokenForget').addEventListener('click', () => { store.del(TOKEN_KEY); $('#tokenMsg').className = 'msg ok'; $('#tokenMsg').textContent = 'اتمسح المفتاح من المتصفح ده.'; });
+  $('#tokenSave').addEventListener('click', async () => {
+    const v = $('#tokenIn').value.trim(), m = $('#tokenMsg');
+    if (!/^github_pat_[A-Za-z0-9_]{20,}$/.test(v)) { m.className = 'msg err'; m.textContent = 'ده مش شكل مفتاح جيت هاب. لازم يبدأ بـ github_pat_'; return; }
+    m.className = 'msg'; m.textContent = 'بيختبر…';
+    const old = token(); store.set(TOKEN_KEY, v);
+    try {
+      const repo = await gh('');
+      if (!repo.permissions || !repo.permissions.push) throw Object.assign(new Error('no push'), { status: 403 });
+      m.className = 'msg ok'; m.textContent = '✓ تمام! المحرر اتربط. تقدر تحفظ دلوقتي.';
+      $('#tokenIn').value = '';
+      setTimeout(() => $('#linkModal').classList.remove('on'), 1200);
+    } catch (e) {
+      if (old) store.set(TOKEN_KEY, old); else store.del(TOKEN_KEY);
+      m.className = 'msg err';
+      m.textContent = e.status === 401 ? 'المفتاح غلط أو انتهى.' : e.status === 403 || e.status === 404 ? 'المفتاح مالوش صلاحية على الموقع. راجع خطوة 4 و5.' : 'معرفتش أختبر. اتأكد من النت.';
+    }
+  });
+
+  // ---------------- رسالة صغيرة ----------------
+  let tt;
+  function toast(msg, undo) {
+    $('#toastT').textContent = msg; const u = $('#toastUndo'); u.hidden = !undo;
+    u.onclick = () => { undo(); $('#toast').classList.remove('on'); };
+    $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), undo ? 6000 : 3500);
+  }
+
+  wireList('#rows', () => data.links, () => openIdx, (v) => { openIdx = v; }, renderRows, 'الزرار');
+  wireList('#socs', () => data.socials, () => openSoc, (v) => { openSoc = v; }, renderSocs, 'الأيقونة');
+  load();
+})();
+</script>
+</body>
+</html>
