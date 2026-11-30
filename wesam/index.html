@@ -8,7 +8,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://weso.live/wesam/">
 <meta property="og:title" content="Weso Gaming | كل لينكاتي">
-<meta property="og:description" content="الأليرتات والديسكورد واليوتيوب وكل حساباتي في مكان واحد.">
+<meta property="og:description" content="كل لينكات Weso Gaming في مكان واحد: الأليرتات، الديسكورد، اليوتيوب، تيك توك وكيك وتويتش.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://weso.live/wesam/">
 <meta property="og:site_name" content="weso.live">
@@ -26,129 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Changa:wght@700;800&display=swap">
-<style>
-:root {
-  --bg: #070912; --card: rgba(13,15,23,.82); --card2: rgba(20,23,34,.9); --line: rgba(255,255,255,.08);
-  --ink: #f6f2ea; --ink2: #b9bccb; --muted: #7f8399;
-  --red: #e83535; --red2: #ff5a3c; --blue: #2f7bff; --violet: #7c6cff; --pink: #ff3d7f; --gold: #ffb23e;
-  --cut: 12px;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
-body { background: var(--bg); color: var(--ink); font-family: 'Cairo', 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-a { color: inherit; text-decoration: none; }
-
-/* ---------------- الخلفية ---------------- */
-.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(70px); opacity: .5; will-change: transform; }
-.blob.a { background: radial-gradient(circle, rgba(232,53,53,.75), transparent 60%); top: -30vmax; right: -25vmax; animation: driftA 18s ease-in-out infinite alternate; }
-.blob.b { background: radial-gradient(circle, rgba(47,123,255,.7), transparent 60%); bottom: -35vmax; left: -25vmax; animation: driftB 22s ease-in-out infinite alternate; }
-.blob.c { background: radial-gradient(circle, rgba(124,108,255,.55), transparent 62%); width: 50vmax; height: 50vmax; top: 30%; left: 30%; opacity: .3; animation: driftA 26s ease-in-out infinite alternate-reverse; }
-@keyframes driftA { to { transform: translate3d(-8vmax, 6vmax, 0) scale(1.08); } }
-@keyframes driftB { to { transform: translate3d(7vmax, -6vmax, 0) scale(1.1); } }
-.grid { position: absolute; inset: 0; opacity: .18;
-  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
-  background-size: 46px 46px; mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%); }
-#fx { position: absolute; inset: 0; width: 100%; height: 100%; }
-.vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, transparent 30%, rgba(7,9,18,.85) 100%); }
-
-/* ---------------- الصفحة ---------------- */
-.page { position: relative; z-index: 1; width: min(560px, 100%); margin: 0 auto; padding: 48px 16px calc(40px + env(safe-area-inset-bottom)); }
-.share { position: absolute; top: 14px; left: 14px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(13,15,23,.7); backdrop-filter: blur(10px); color: var(--ink2); font: 700 13px 'Cairo', sans-serif; cursor: pointer; transition: color .2s, border-color .2s; }
-.share:hover { color: #fff; border-color: rgba(255,255,255,.25); }
-.share svg { width: 16px; height: 16px; fill: currentColor; }
-
-.profile { text-align: center; }
-.ava { position: relative; width: 140px; height: 140px; margin: 0 auto; }
-.ava::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; background: conic-gradient(from var(--a, 0deg), var(--gold), var(--red), var(--pink), var(--blue), var(--gold)); animation: spin 6s linear infinite; }
-.ava::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; background: inherit; filter: blur(18px); opacity: .55; background: conic-gradient(from 0deg, var(--gold), var(--red), var(--blue), var(--gold)); z-index: -1; }
-.ava img { position: relative; width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--bg); background: var(--bg); display: block; }
-@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes spin { to { --a: 360deg; } }
-.badge { position: absolute; bottom: 6px; left: 6px; width: 34px; height: 34px; border-radius: 50%; background: #3b8bff; border: 4px solid var(--bg); display: grid; place-items: center; box-shadow: 0 0 18px rgba(59,139,255,.7); }
-.badge svg { width: 16px; height: 16px; fill: #fff; }
-.live-dot { position: absolute; top: 4px; right: 2px; padding: 3px 10px 4px; border-radius: 999px; background: var(--red); color: #fff; font: 800 11px 'Changa', sans-serif; letter-spacing: .08em; box-shadow: 0 0 0 3px var(--bg), 0 0 16px rgba(232,53,53,.8); }
-.live-dot::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #fff; margin-inline-end: 6px; vertical-align: middle; animation: blink 1.2s ease-in-out infinite; }
-@keyframes blink { 50% { opacity: .2; } }
-h1 { margin: 18px 0 2px; font: 800 30px/1.2 'Changa', 'Cairo', sans-serif; letter-spacing: .01em; }
-.handle { color: var(--muted); font-weight: 700; font-size: 15px; direction: ltr; }
-.bio { margin: 8px auto 0; color: var(--ink2); font-size: 16px; max-width: 34ch; }
-
-/* ---------------- الزراير ---------------- */
-.links { display: grid; gap: 14px; margin-top: 30px; }
-.link { --accent: var(--red); position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px 12px 14px; background: var(--card);
-  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
-  overflow: hidden; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  opacity: 0; transform: translateX(-26px); animation: inR .6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 90ms + 150ms);
-  transition: background .25s, transform .25s; }
-.link::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
-.link::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.12) 50%, transparent 70%); transform: translateX(120%); transition: transform .6s; pointer-events: none; }
-@media (hover: hover) {
-  .link:hover { background: var(--card2); }
-  .link:hover::after { transform: translateX(-120%); }
-  .link:hover .ico { transform: scale(1.08) rotate(-4deg); }
-  .link:hover .go { transform: translateX(-4px); color: #fff; }
-}
-.link:active { transform: scale(.985); }
-@keyframes inR { to { opacity: 1; transform: none; } }
-.ico { flex: none; width: 52px; height: 52px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: transform .25s; }
-.ico svg { width: 26px; height: 26px; fill: var(--accent); }
-.ico img { width: 34px; height: 34px; }
-.txt { flex: 1; min-width: 0; }
-.txt b { display: block; font: 800 18px/1.35 'Cairo', sans-serif; }
-.txt small { display: block; color: var(--muted); font-size: 13.5px; font-weight: 600; line-height: 1.5; }
-.txt small.dom { direction: ltr; text-align: right; }
-.go { flex: none; width: 22px; height: 22px; color: var(--muted); transition: transform .25s, color .25s; }
-.go svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-
-/* الزراير المميزة */
-.link.hot { background: linear-gradient(115deg, #e43030, #b81d2c 60%, #8f1531); min-height: 86px; }
-.link.hot::before { background: #fff; box-shadow: 0 0 22px rgba(255,255,255,.8); }
-.link.hot:hover { background: linear-gradient(115deg, #f03a3a, #c9222f 60%, #9e1835); }
-.link.hot .ico { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.35); }
-.link.hot .ico svg { fill: #fff; }
-.link.hot .txt small, .link.hot .go { color: rgba(255,255,255,.8); }
-.link.hot .pulse { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(255,255,255,.0); animation: glowP 2.4s ease-in-out infinite; }
-@keyframes glowP { 50% { box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); } }
-.link.app { background: linear-gradient(115deg, rgba(124,108,255,.95), rgba(154,92,255,.92) 55%, rgba(255,61,127,.9)); min-height: 86px; }
-.link.app::before { background: #fff; box-shadow: 0 0 22px rgba(255,255,255,.8); }
-.link.app:hover { filter: brightness(1.08); }
-.link.app .ico { background: rgba(7,9,18,.35); border-color: rgba(255,255,255,.3); }
-.link.app .txt small, .link.app .go { color: rgba(255,255,255,.85); }
-.tag { display: inline-block; margin-inline-start: 8px; padding: 1px 9px 2px; border-radius: 999px; background: rgba(255,255,255,.22); font: 800 11px 'Cairo', sans-serif; vertical-align: 3px; }
-
-/* ---------------- تابعني ---------------- */
-.follow { margin-top: 34px; text-align: center; opacity: 0; animation: fadeUp .7s ease forwards; animation-delay: 1s; }
-.follow h2 { margin: 0 0 14px; font: 800 15px 'Changa', sans-serif; color: var(--ink2); letter-spacing: .04em; display: flex; align-items: center; gap: 12px; }
-.follow h2::before, .follow h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); }
-.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.soc { --c: #fff; width: 52px; height: 52px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line);
-  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); transition: transform .2s, background .2s; }
-.soc svg { width: 24px; height: 24px; fill: var(--ink2); transition: fill .2s; }
-.soc:hover { transform: translateY(-3px); background: color-mix(in srgb, var(--c) 22%, rgba(13,15,23,.9)); }
-.soc:hover svg { fill: var(--c); }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 13px; opacity: 0; animation: fadeUp .7s ease forwards; animation-delay: 1.2s; }
-footer a { color: var(--ink2); font-weight: 700; }
-footer a:hover { color: #fff; }
-.toast { position: fixed; bottom: 24px; left: 50%; z-index: 9; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; border-radius: 12px; background: #fff; color: #111; font-weight: 800; font-size: 14px; transition: opacity .25s, transform .25s; pointer-events: none; }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
-
-@media (min-width: 900px) {
-  .page { width: 600px; padding-top: 70px; }
-  .ava { width: 160px; height: 160px; }
-  h1 { font-size: 36px; }
-  .link { min-height: 82px; }
-}
-/* أمان: لو الحركة ما اشتغلتش لأي سبب، الزراير تظهر برضه */
-.shown .link, .shown .follow, .shown footer { animation: none; opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .blob, .ava::before, .live-dot::before, .link.hot .pulse { animation: none; }
-  .link, .follow, footer { animation: none; opacity: 1; transform: none; }
-}
-</style>
+<link rel="stylesheet" href="page.css?v=1">
+<!-- الصفحة دي بتتعمل أوتوماتيك من links.json (المحرر: weso.live/wesam/edit). ما تعدّلهاش بإيدك. -->
 </head>
 <body>
 <div class="bg" aria-hidden="true">
@@ -163,7 +42,7 @@ footer a:hover { color: #fff; }
 <main class="page">
   <header class="profile">
     <div class="ava">
-      <img src="avatar.webp" alt="Weso Gaming" width="160" height="160">
+      <img src="avatar.webp?v=1" alt="Weso Gaming" width="160" height="160">
       <span class="badge" title="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg></span>
     </div>
     <h1>Weso Gaming</h1>
@@ -226,7 +105,7 @@ footer a:hover { color: #fff; }
       <a class="soc" style="--c:#ff2a6d" href="https://www.tiktok.com/@wesogaming" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 3c.3 2.2 1.7 3.7 3.9 3.9v3.1a7 7 0 0 1-3.9-1.2v6.1A5.9 5.9 0 1 1 10.7 9v3.2a2.8 2.8 0 1 0 2 2.7V3h3.9Z"/></svg></a>
       <a class="soc" style="--c:#53fc18" href="https://kick.com/wesogaming" target="_blank" rel="noopener" aria-label="كيك" title="كيك"><svg viewBox="0 0 24 24"><path d="M3 3h5.5v5H11V5.5h2.5V3H19v6.5h-2.5V12h-2.5v1h2.5v2.5H19V21h-5.5v-2.5H11V16H8.5v5H3V3Z"/></svg></a>
       <a class="soc" style="--c:#a970ff" href="https://www.twitch.tv/wes0gaming" target="_blank" rel="noopener" aria-label="تويتش" title="تويتش"><svg viewBox="0 0 24 24"><path d="M4 2 2.5 5.5V20h5v2.5h2.8L13 20h4l5-5V2H4Zm16 12-3 3h-4.5l-2.7 2.6V17H6V4h14v10ZM15.5 7.5h-2v5h2v-5Zm-5 0h-2v5h2v-5Z"/></svg></a>
-            <a class="soc" style="--c:#1877f2" href="https://web.facebook.com/Weso.Gaming2022" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.5c-4 0-4.9 3-4.9 4.9v2.1H6.8v4h2.3v10H14v-10h3.3l.4-4H14Z"/></svg></a>
+      <a class="soc" style="--c:#1877f2" href="https://web.facebook.com/Weso.Gaming2022" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.5c-4 0-4.9 3-4.9 4.9v2.1H6.8v4h2.3v10H14v-10h3.3l.4-4H14Z"/></svg></a>
       <a class="soc" style="--c:#ff4f9a" href="https://www.instagram.com/weso.gaming" target="_blank" rel="noopener" aria-label="إنستجرام" title="إنستجرام"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM16.5 2h-9A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2Zm3.7 14.5a3.7 3.7 0 0 1-3.7 3.7h-9a3.7 3.7 0 0 1-3.7-3.7v-9a3.7 3.7 0 0 1 3.7-3.7h9a3.7 3.7 0 0 1 3.7 3.7v9Z"/></svg></a>
       <a class="soc" style="--c:#2aabee" href="https://telegram.me/wesogaming" target="_blank" rel="noopener" aria-label="قناة Weso Gaming على تليجرام" title="قناة Weso Gaming على تليجرام"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.6 2.6c.9-.3 1.7.2 1.3 1.7Z"/></svg></a>
       <a class="soc" style="--c:#25d366" href="https://wa.me/201095118181" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
@@ -237,67 +116,6 @@ footer a:hover { color: #fff; }
   <footer>© Weso Gaming · <a href="https://weso.live/" target="_blank" rel="noopener">weso.live</a></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite">✓ اتنسخ اللينك</div>
-
-<script>
-(function () {
-  'use strict';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(() => document.body.classList.add('shown'), 2200);
-  addEventListener('pageshow', (e) => { // رجوع بزرار Back
-    if (e.persisted) document.body.classList.add('shown');
-    if (document.scrollingElement) document.scrollingElement.scrollLeft = 0;
-  });
-
-  // ---------------- زرار نسخ اللينك ----------------
-  const toast = document.getElementById('toast');
-  document.getElementById('share').addEventListener('click', async () => {
-    const url = 'https://weso.live/wesam/';
-    try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title: 'Weso Gaming', url }); return; }
-      await navigator.clipboard.writeText(url);
-    } catch (e) { /* المستخدم قفل نافذة المشاركة أو النسخ مش مسموح */ return; }
-    toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1600);
-  });
-
-  // ---------------- هدايا وقلوب طايرة في الخلفية ----------------
-  const cv = document.getElementById('fx');
-  const ctx = cv.getContext('2d');
-  if (!ctx || reduce) { cv.remove(); return; }
-  const EM = ['❤️', '🌹', '🎁', '⭐', '💎', '🎮', '🔥', '👑'];
-  let W = 0, H = 0, dpr = 1, parts = [], last = 0, running = true;
-  const sprites = {};
-  function sprite(e) { // نرسم كل إيموجي مرة واحدة بس عشان الأداء
-    if (sprites[e]) return sprites[e];
-    const c = document.createElement('canvas'); c.width = c.height = 64;
-    const x = c.getContext('2d'); x.font = '48px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 32, 36);
-    return (sprites[e] = c);
-  }
-  function spawn(y) {
-    return { x: Math.random() * W, y: y ?? H + 40, s: 14 + Math.random() * 20, v: 12 + Math.random() * 26, w: Math.random() * Math.PI * 2, a: .18 + Math.random() * .3, e: EM[Math.floor(Math.random() * EM.length)] };
-  }
-  function size() {
-    dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(34, Math.max(14, W * H / 38000)));
-    parts = Array.from({ length: n }, () => spawn(Math.random() * H));
-  }
-  function frame(t) {
-    if (!running) return;
-    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
-    ctx.clearRect(0, 0, W, H);
-    for (const p of parts) {
-      p.y -= p.v * dt; p.w += dt * .9;
-      if (p.y < -40) Object.assign(p, spawn());
-      ctx.globalAlpha = p.a;
-      ctx.drawImage(sprite(p.e), p.x + Math.sin(p.w) * 18 - p.s / 2, p.y - p.s / 2, p.s, p.s);
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(frame);
-  }
-  addEventListener('resize', size, { passive: true });
-  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = 0; requestAnimationFrame(frame); } });
-  size(); requestAnimationFrame(frame);
-})();
-</script>
+<script src="page.js?v=1" defer></script>
 </body>
 </html>
