@@ -16,7 +16,7 @@
     { "title": "الانضمام للوكالة العربية", "sub": "weso.live/agency", "url": "https://www.tiktok.com/t/ZSmVRKgcU/", "icon": "users", "color": "#ff2a6d", "style": "", "on": true },
     { "title": "ديسكورد Weso Gaming", "sub": "weso.live/discord", "url": "https://discord.com/invite/YPER8e46DK", "icon": "discord", "color": "#5865f2", "style": "", "on": true },
     { "title": "ديسكورد الوكالة", "sub": "weso.live/agency-discord", "url": "https://discord.gg/sk56wJuuZb", "icon": "discord", "color": "#8b95ff", "style": "", "on": true },
-    { "title": "قناة اليوتيوب", "sub": "weso.live/youtube", "url": "https://www.youtube.com/@WesamMagdy/featured", "icon": "youtube", "color": "#ff3030", "style": "", "on": true },
+    { "title": "قناة اليوتيوب", "sub": "weso.live/youtube", "url": "https://www.youtube.com/@weso_gaming", "icon": "youtube", "color": "#ff3030", "style": "", "on": true },
     { "title": "صفحة تفعيل الألعاب", "sub": "facebook.com", "url": "https://www.facebook.com/moon.store630", "icon": "gamepad", "color": "#ffb23e", "style": "", "on": true },
     { "title": "متجر BOOV لألعاب بلايستيشن", "sub": "facebook.com", "url": "https://www.facebook.com/TheGreatBoov", "icon": "bag", "color": "#2f7bff", "style": "", "on": true }
   ],
