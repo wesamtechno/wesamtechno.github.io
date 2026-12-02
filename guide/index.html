@@ -75,6 +75,13 @@ th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: st
 th { color: var(--muted); font-weight: 600; font-size: 13.5px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .foot { text-align: center; color: var(--muted); padding: 30px 0 60px; }
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 20px; }
+.shots figure { margin: 0; }
+.shots figcaption { text-align: center; }
+.steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 20px; }
+.steps-row figure { margin: 0; }
+@media (max-width: 640px) { .shots, .steps-row { grid-template-columns: 1fr; } }
+@media print { .shots, .steps-row { grid-template-columns: 1fr 1fr; } .shots img, .steps-row img { max-height: 60mm; } }
 .zoom { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.88); display: grid; place-items: center; padding: 20px; cursor: zoom-out; }
 .zoom img { max-height: 94vh; border-radius: 12px; }
 .no-hit { opacity: .25; }
@@ -124,17 +131,22 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <a href="#ending">9. الختام</a>
   <a href="#hud">10. شاشة فوق اللعبة</a>
   <a href="#layers">11. الطبقات</a>
-  <a href="#scenes">12. المشاهد</a>
-  <a href="#spotlight">13. التعليقات</a>
+  <a href="#goals">12. الأهداف</a>
+  <a href="#ranks">13. ترتيب الداعمين والتكبيس</a>
+  <a href="#gifts">14. طبقات الهدايا والداعمين</a>
+  <a href="#frames">15. إطارات الكاميرا والبانرات والرسايل</a>
+  <a href="#scenes">16. المشاهد</a>
+  <a href="#spotlight">17. التعليقات</a>
   <b>الألعاب</b>
-  <a href="#quiz">14. تحدي الأسئلة</a>
-  <a href="#battle">15. تحدي الفرق</a>
+  <a href="#quiz">18. تحدي الأسئلة</a>
+  <a href="#battle">19. تحدي الفرق</a>
+  <a href="#games">20. ألعاب الجمهور</a>
   <b>الباقي</b>
-  <a href="#journal">16. سجل اللايف</a>
-  <a href="#settings">17. الإعدادات</a>
-  <a href="#onlive">18. وانت لايف</a>
-  <a href="#license">19. الاشتراك ونقل الترخيص</a>
-  <a href="#trouble">20. عندي مشكلة</a>
+  <a href="#journal">21. سجل اللايف</a>
+  <a href="#settings">22. الإعدادات</a>
+  <a href="#onlive">23. وانت لايف</a>
+  <a href="#license">24. الاشتراك ونقل الترخيص</a>
+  <a href="#trouble">25. عندي مشكلة</a>
 </nav>
 
 <main id="content">
@@ -148,7 +160,6 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   </div>
 </div>
 
-<!-- 1 -->
 <section class="ch" id="start">
   <h2><span class="n">1</span>التسطيب وأول تشغيل</h2>
   <p class="lead">البرنامج بيشتغل على ويندوز 10 و 11.</p>
@@ -163,7 +174,6 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <figure><img loading="lazy" src="img/g-start.webp" alt="البرنامج أول ما يفتح"><figcaption>البرنامج أول ما يفتح: القايمة على اليمين، ولوحة اللايف في النص.</figcaption></figure>
 </section>
 
-<!-- 2 -->
 <section class="ch" id="connect">
   <h2><span class="n">2</span>ربط حسابك على تيك توك</h2>
   <ol>
@@ -180,7 +190,6 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   </ul>
 </section>
 
-<!-- 3 -->
 <section class="ch" id="obs">
   <h2><span class="n">3</span>حط البرنامج في OBS</h2>
   <p class="lead">كل شاشة في البرنامج ليها <b>رابط</b>. الرابط ده بيتحط في OBS كـ Browser Source، وهو اللي بيظهر على البث.</p>
@@ -194,7 +203,6 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <div class="note warn"><b>البرنامج لازم يكون مفتوح:</b> صفحات OBS بتيجي من البرنامج نفسه. لو فتحت OBS قبل البرنامج، الصفحات بتبان فاضية. افتح البرنامج ودوس Refresh على الـ Source (أو فعّل <a href="#settings">الربط مع OBS</a> وهو يعمل Refresh لوحده).</div>
 </section>
 
-<!-- 4 -->
 <section class="ch" id="menu">
   <h2><span class="n">4</span>القايمة والبحث السريع</h2>
   <p class="lead">القايمة 6 أماكن بس: <b>الرئيسية</b>، <b>الأليرتات</b>، <b>على الشاشة</b>، <b>الألعاب</b>، <b>الجمهور</b>، و<b>الإعدادات</b>.</p>
@@ -215,7 +223,6 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <p>دوس <kbd>Ctrl</kbd> + <kbd>K</kbd> (أو خانة "دوّر على أي حاجة" فوق القايمة) واكتب أي حاجة: اسم صفحة، أو اسم أليرت، أو "OBS"، أو "تحديث". Enter يوديك على طول.</p>
 </section>
 
-<!-- 5 -->
 <section class="ch" id="alerts">
   <h2><span class="n">5</span>الأليرتات</h2>
   <p class="lead">الأليرت = اللي بيظهر على البث لما يحصل حدث في اللايف (هدية، فولو، لايكات، كلمة في الشات…).</p>
@@ -245,7 +252,6 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   </ul>
 </section>
 
-<!-- 6 -->
 <section class="ch" id="gallery">
   <h2><span class="n">6</span>المعرض (فيديوهاتك وأصواتك)</h2>
   <p class="lead">المعرض بيعرض كل فيديوهات وأصوات الأليرتات اللي في فولدراتك، عشان تختار منها بسهولة.</p>
@@ -257,7 +263,6 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <figure><img loading="lazy" src="img/g-gallery.webp" alt="المعرض"></figure>
 </section>
 
-<!-- 7 -->
 <section class="ch" id="sidebar">
   <h2><span class="n">7</span>اللوحة الجانبية</h2>
   <p class="lead">لوحة بتظهر جنب البث فيها الشات والداعمين والأرقام، وانت بتلعب.</p>
@@ -267,9 +272,15 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
     <li>تقدر تعرض أي تعليق على الشاشة بضغطة (شوف <a href="#spotlight">التعليقات</a>).</li>
   </ul>
   <figure><img loading="lazy" src="img/g-sidebar.webp" alt="اللوحة الجانبية"></figure>
+  <h3>الجديد في اللوحة الجانبية</h3>
+  <ul>
+    <li><b>تثبيت تعليق:</b> ثبّت أي تعليق فوق الشات عشان الناس كلها تشوفه.</li>
+    <li><b>صندوق الكنز:</b> لما حد يفتح صندوق كنز بيظهر عدّ تنازلي لحد ما يتفتح.</li>
+    <li><b>الهدية الكبيرة:</b> الهدايا الغالية بتظهر بحركة كبيرة في اللوحة.</li>
+    <li>عدد المشاهدين بشكل نيون، وتقدر تختار إيه اللي يظهر (اللايكات، العملات، الشيرات، المتابعين، شريط الداخلين…).</li>
+  </ul>
 </section>
 
-<!-- 8 -->
 <section class="ch" id="starting">
   <h2><span class="n">8</span>شاشة البداية</h2>
   <p class="lead">الشاشة اللي بتظهر قبل ما اللايف يبدأ: عداد تنازلي، وأسماء الناس اللي بتدخل وهي بتتحرك.</p>
@@ -280,7 +291,6 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <figure><img loading="lazy" src="img/g-starting.webp" alt="شاشة البداية"></figure>
 </section>
 
-<!-- 9 -->
 <section class="ch" id="ending">
   <h2><span class="n">9</span>الختام</h2>
   <p class="lead">تتر النهاية: شكر لأبطال الدعم والهدايا والمتابعين الجداد، زي تتر الأفلام.</p>
@@ -291,7 +301,6 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <figure><img loading="lazy" src="img/g-ending.webp" alt="الختام"></figure>
 </section>
 
-<!-- 10 -->
 <section class="ch" id="hud">
   <h2><span class="n">10</span>شاشة فوق اللعبة</h2>
   <p class="lead">نافذة صغيرة بتظهر فوق اللعبة نفسها (مش على البث) فيها الشات والتنبيهات، من غير ما تعطّل الماوس.</p>
@@ -301,33 +310,23 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <figure><img loading="lazy" src="img/g-hud.webp" alt="شاشة فوق اللعبة"></figure>
 </section>
 
-<!-- 11 -->
 <section class="ch" id="layers">
   <h2><span class="n">11</span>الطبقات</h2>
-  <p class="lead">حاجات بتظهر فوق البث: ألعاب نارية بالهدايا، ونافورة قلوب مع اللايكات، وأكبر الداعمين، وعدد المشاهدين، وآخر واحد كبّس، وغيرها.</p>
+  <p class="lead">الطبقات هي الحاجات اللي بتظهر فوق البث: أهداف، وترتيب الداعمين، وآخر هدية، وألعاب، وإطارات للكاميرا، وغيرها كتير. كلها شغالة من جهازك وبتتحرك لحظة بلحظة مع اللايف.</p>
   <ul>
     <li>وقّف الماوس على أي طبقة تشوف معاينتها.</li>
-    <li>كل طبقة ليها رابط تحطه في OBS، وزرار تجربة.</li>
+    <li>كل طبقة ليها رابط تحطه في OBS (Browser Source)، وزرار <b>تجربة</b> تشوف بيه شكلها قبل اللايف.</li>
     <li>"الثيم العام" بيغيّر شكل كل الطبقات مرة واحدة.</li>
     <li>دوس ⭐ عشان تحط الطبقة في المفضلة.</li>
   </ul>
   <figure><img loading="lazy" src="img/g-layers.webp" alt="الطبقات"></figure>
   <h3>اختيار الشكل والألوان</h3>
   <ul>
-    <li>في إعدادات أي طبقة، تبويب <b>الشكل</b> بيعرض الأشكال <b>صور صغيرة شغالة</b>: دوس على الصورة اللي عاجباك والمعاينة بتتغيّر على طول.</li>
+    <li>في إعدادات أي طبقة، تبويب <b>الشكل</b> بيعرض الأشكال <b>صور صغيرة شغالة</b>: دوس على اللي عاجبك والمعاينة بتتغيّر على طول.</li>
     <li><b>الألوان:</b> سيبها على "ألوان الشكل"، أو اختار "ألوانك" وحط ألوان حسابك، والشكل كله بيتلوّن بيها.</li>
+    <li><b>الحجم:</b> من إعدادات الطبقة، أو كبّر وصغّر الـ Source في OBS نفسه.</li>
   </ul>
-  <h3>التصنيف (أكبر الداعمين / ملوك التكبيس)</h3>
-  <ul>
-    <li><b>11 شكل:</b> أسطوري، فوانيس رمضان، منصة الورد، فراشات، مصري (نسر وعلم وسيوف)، حلقات مضيئة، نيون، سايبر، سحاب، كروت، وشرائط ملوّنة.</li>
-    <li>تقدر تعرض <b>التكبيس والهدايا في رابط واحد بالتبادل</b>، وكل واحد ليه مدته.</li>
-    <li><b>عدد الناس</b> من 3 لـ 10 (الافتراضي 5). اللي بعد المنصة بيظهروا شرايط صغيرة تحت.</li>
-  </ul>
-  <h3>آخر واحد كبّس</h3>
-  <ul>
-    <li>أشكال: <b>نيون</b> (حلقتين منورين ونبض)، <b>ملكي دهب</b> بتاج، بجناحين، هالة نور، دخلة حماسية بقلوب، جيروسكوب، سايبر، كارت.</li>
-    <li><b>خط الاسم:</b> عادي، رقعة، لاله‌زار، رقّاص، مرح، أو ليمونادة.</li>
-  </ul>
+  <div class="note tip"><b>نصيحة:</b> كل الصور اللي تحت في الدليل متصوّرة من البرنامج نفسه بأسامي تجريبية، يعني ده الشكل اللي هيظهر في لايفك بالظبط.</div>
   <h3>الكلمة الأسطورية (رابط الدعم وغيره)</h3>
   <ul>
     <li>أكتر من 20 شكل، منهم: يافطة نيون، دهب 3D، <b>بلوك 3D بلونك</b>، <b>ألماظ بلمعة</b>، نار، مجرة، كريستال تلج، وخط عربي دهبي.</li>
@@ -336,16 +335,96 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   </ul>
 </section>
 
-<!-- 12 -->
+<!-- goals -->
+<section class="ch" id="goals">
+  <h2><span class="n">12</span>الأهداف</h2>
+  <p class="lead">هدف للايكات أو الهدايا أو المتابعين أو الشيرات: الشريط بيتملى قدام الناس لحد ما يوصل للهدف، وبعدين احتفال على الشاشة.</p>
+  <ol>
+    <li>من <b>الطبقات</b> افتح طبقة الهدف (لايكات، عملات، متابعين، شيرات).</li>
+    <li>اكتب الرقم المطلوب وجملة الهدف (مثلًا: "لو وصلنا 10 آلاف لايك هعمل تحدي").</li>
+    <li>اختار الشكل من الصور، وانسخ الرابط لـ OBS.</li>
+  </ol>
+  <ul>
+    <li><b>أكتر من 20 شكل:</b> قلب، إزازة ورد، قطة، قلب بتاج، شريط مايل، سهم، رقمي، نيون بلونين، عسكري، وغيرهم.</li>
+    <li><b>بعد ما يوصل:</b> تختار الهدف يقف، أو يكبر لوحده للرقم اللي بعده.</li>
+    <li>تقدر تحط <b>عدّ تنازلي</b> للهدف وجملة بتتحرك تحت الشريط.</li>
+  </ul>
+  <div class="shots"><figure><img loading="lazy" src="img/l-goal-heart.jpg" alt="قلب"><figcaption>قلب</figcaption></figure><figure><img loading="lazy" src="img/l-goal-roseBottle.jpg" alt="إزازة ورد"><figcaption>إزازة ورد</figcaption></figure><figure><img loading="lazy" src="img/l-goal-cat.jpg" alt="قطة"><figcaption>قطة</figcaption></figure><figure><img loading="lazy" src="img/l-goal-crownHeart.jpg" alt="قلب بتاج"><figcaption>قلب بتاج</figcaption></figure><figure><img loading="lazy" src="img/l-goal-slant.jpg" alt="شريط مايل"><figcaption>شريط مايل</figcaption></figure><figure><img loading="lazy" src="img/l-goal-pointer.jpg" alt="سهم"><figcaption>سهم</figcaption></figure><figure><img loading="lazy" src="img/l-goal-digital.jpg" alt="رقمي"><figcaption>رقمي</figcaption></figure><figure><img loading="lazy" src="img/l-goal-neonDuo.jpg" alt="نيون بلونين"><figcaption>نيون بلونين</figcaption></figure></div>
+</section>
+
+<!-- ranks -->
+<section class="ch" id="ranks">
+  <h2><span class="n">13</span>ترتيب الداعمين والتكبيس</h2>
+  <p class="lead">قايمة أكبر الداعمين وملوك التكبيس، بتتحدّث لوحدها مع كل هدية ولايك.</p>
+  <ul>
+    <li><b>أكتر من 20 شكل:</b> أسطوري، نيون، جيمر، فوانيس رمضان، العيد، مصري، اليوم الوطني، الحب، الشتا، الكورة، وغيرهم.</li>
+    <li><b>بالتبادل:</b> الداعمين والتكبيس في رابط واحد، وكل واحد ليه مدته.</li>
+    <li><b>ملوك الكومبو:</b> اختيار لوحده بيرتّب الناس بأكبر كومبو هدايا.</li>
+    <li><b>المدة:</b> اللايف ده بس، أو <b>من أول يوم</b> (كل الوقت). وتقدر تصفّر أي واحدة فيهم.</li>
+    <li><b>عدد الناس</b> من 3 لـ 10. واللي بعد المنصة بيظهروا شرايط صغيرة تحت.</li>
+  </ul>
+  <div class="shots"><figure><img loading="lazy" src="img/l-rank-legendary.jpg" alt="أسطوري"><figcaption>أسطوري</figcaption></figure><figure><img loading="lazy" src="img/l-rank-neon2.jpg" alt="نيون"><figcaption>نيون</figcaption></figure><figure><img loading="lazy" src="img/l-rank-gamer.jpg" alt="جيمر"><figcaption>جيمر</figcaption></figure><figure><img loading="lazy" src="img/l-rank-lanterns.jpg" alt="فوانيس رمضان"><figcaption>فوانيس رمضان</figcaption></figure><figure><img loading="lazy" src="img/l-rank-eid.jpg" alt="العيد"><figcaption>العيد</figcaption></figure><figure><img loading="lazy" src="img/l-rank-egypt.jpg" alt="مصري"><figcaption>مصري</figcaption></figure><figure><img loading="lazy" src="img/l-rank-ksa.jpg" alt="اليوم الوطني"><figcaption>اليوم الوطني</figcaption></figure><figure><img loading="lazy" src="img/l-rank-love.jpg" alt="الحب"><figcaption>الحب</figcaption></figure></div>
+  <h3>منصة الثلاثة الأوائل</h3>
+  <p>أول 3 داعمين على منصة، ومن أشكالها شكل <b>المدار</b> اللي الصور فيه بتلف حوالين التاج.</p>
+  <figure><img loading="lazy" src="img/l-podium.jpg" alt="منصة الثلاثة الأوائل (المدار)"><figcaption>منصة الثلاثة الأوائل (المدار)</figcaption></figure>
+</section>
+
+<!-- gifts -->
+<section class="ch" id="gifts">
+  <h2><span class="n">14</span>طبقات الهدايا والداعمين</h2>
+  <p class="lead">طبقات صغيرة بتشكر الداعمين وتحمّس الناس يدعموا.</p>
+  <div class="shots"><figure><img loading="lazy" src="img/l-supporter.jpg" alt="كارت الداعم (6 إطارات)"><figcaption>كارت الداعم (6 إطارات)</figcaption></figure><figure><img loading="lazy" src="img/l-throne.jpg" alt="العرش: أكبر داعم في اللايف"><figcaption>العرش: أكبر داعم في اللايف</figcaption></figure><figure><img loading="lazy" src="img/l-weektop.jpg" alt="أعلى هدية: الأسبوع واللايف بالتبادل"><figcaption>أعلى هدية: الأسبوع واللايف بالتبادل</figcaption></figure><figure><img loading="lazy" src="img/l-lastgift.jpg" alt="آخر هدية"><figcaption>آخر هدية</figcaption></figure><figure><img loading="lazy" src="img/l-combo.jpg" alt="عدّاد الكومبو"><figcaption>عدّاد الكومبو</figcaption></figure><figure><img loading="lazy" src="img/l-treasure.jpg" alt="صندوق الكنز"><figcaption>صندوق الكنز</figcaption></figure></div>
+  <ul>
+    <li><b>كارت الداعم:</b> آخر داعم أو أكبر داعم، بإطار من 6 (ملكي، نيون، وغيرهم)، وتقدر تحدد مكانه ووقت ظهوره لكل أليرت.</li>
+    <li><b>العرش:</b> أكبر داعم في اللايف قاعد على العرش، ولما حد يعدّيه بياخد مكانه بحركة.</li>
+    <li><b>أعلى هدية:</b> أعلى هدية في الأسبوع وأعلى هدية في اللايف ده، بيتبدّلوا بحركة حلوة.</li>
+    <li><b>الكومبو:</b> لما حد يبعت نفس الهدية ورا بعض، العداد بيكبر قدام الناس.</li>
+  </ul>
+  
+  <h3>آخر واحد كبّس</h3>
+  <ul>
+    <li>أشكال: <b>نيون</b> (حلقتين منورين ونبض)، <b>ملكي دهب</b> بتاج، بجناحين، هالة نور، دخلة حماسية بقلوب، جيروسكوب، سايبر، كارت.</li>
+    <li><b>خط الاسم:</b> عادي، رقعة، لاله‌زار، رقّاص، مرح، أو ليمونادة.</li>
+  </ul>
+  <h3>شرايط ومعارض</h3>
+  <div class="shots"><figure><img loading="lazy" src="img/l-ticker.jpg" alt="شريط الهدايا المتحرك"><figcaption>شريط الهدايا المتحرك</figcaption></figure><figure><img loading="lazy" src="img/l-feed.jpg" alt="كل اللي بيحصل في اللايف"><figcaption>كل اللي بيحصل في اللايف</figcaption></figure><figure><img loading="lazy" src="img/l-lastx.jpg" alt="آخر متابع / شير / اشتراك"><figcaption>آخر متابع / شير / اشتراك</figcaption></figure><figure><img loading="lazy" src="img/l-gallery.jpg" alt="معرض الهدايا"><figcaption>معرض الهدايا</figcaption></figure><figure><img loading="lazy" src="img/l-coinjar.jpg" alt="جرّة الهدايا"><figcaption>جرّة الهدايا</figcaption></figure><figure><img loading="lazy" src="img/l-slider.jpg" alt="شريط الإجراءات"><figcaption>شريط الإجراءات</figcaption></figure></div>
+  <ul>
+    <li><b>شريط الهدايا:</b> الهدايا بتعدّي في شريط تحت الشاشة.</li>
+    <li><b>كل اللي بيحصل:</b> قايمة صغيرة بالهدايا والمتابعات والشيرات أول بأول.</li>
+    <li><b>جرّة الهدايا:</b> الهدايا بتقع جوه جرة زجاج وبتتراكم، ومجموع العملات تحتها.</li>
+    <li><b>شريط الإجراءات:</b> بيعرض للناس كل هدية بتعمل إيه في لايفك.</li>
+  </ul>
+  <h3>حماس الجمهور</h3>
+  <div class="shots"><figure><img loading="lazy" src="img/l-viewers.jpg" alt="عدد المشاهدين"><figcaption>عدد المشاهدين</figcaption></figure><figure><img loading="lazy" src="img/l-keepalive.jpg" alt="خلّي اللايف عايش"><figcaption>خلّي اللايف عايش</figcaption></figure><figure><img loading="lazy" src="img/l-buddies.jpg" alt="أصحاب اللايف"><figcaption>أصحاب اللايف</figcaption></figure><figure><img loading="lazy" src="img/l-emojify.jpg" alt="الإيموجي الطاير"><figcaption>الإيموجي الطاير</figcaption></figure></div>
+  <ul>
+    <li><b>خلّي اللايف عايش:</b> عداد طاقة بينقص لوحده مع الوقت، والهدايا والتكبيس والمتابعات بيشحنوه. لو قرّب يخلص بيحمرّ ويقول "اللايف بيموت!" فالناس تتحمس تشحنه.</li>
+    <li><b>أصحاب اللايف:</b> كل واحد يدخل اللايف بيبقى شخصية صغيرة ماشية تحت الشاشة باسمه، ولو علّق كلامه بيطلع فوقه.</li>
+    <li><b>مدفع الهدايا:</b> صور الهدايا بتتضرب في الهوا وتنزل، وكل ما الكومبو يكبر الطلقات تكتر.</li>
+    <li><b>الإيموجي الطاير:</b> أي إيموجي حد يكتبه في الشات بيطير على الشاشة.</li>
+  </ul>
+</section>
+
+<!-- frames -->
+<section class="ch" id="frames">
+  <h2><span class="n">15</span>إطارات الكاميرا والبانرات والرسايل</h2>
+  <p class="lead">زيّن الكاميرا بإطار، وحط بانر باسمك، ورسالة ثابتة أو شاشة "راجع حالًا".</p>
+  <div class="shots"><figure><img loading="lazy" src="img/l-frame-gold.jpg" alt="إطار دهبي"><figcaption>إطار دهبي</figcaption></figure><figure><img loading="lazy" src="img/l-frame-ramadan.jpg" alt="إطار رمضان"><figcaption>إطار رمضان</figcaption></figure><figure><img loading="lazy" src="img/l-frame-cats.jpg" alt="إطار القطط"><figcaption>إطار القطط</figcaption></figure><figure><img loading="lazy" src="img/l-frame-cyber.jpg" alt="إطار سايبر"><figcaption>إطار سايبر</figcaption></figure></div>
+  <ul>
+    <li><b>8 مجموعات:</b> كل مجموعة فيها إطار كاميرا وبانر بنفس الشكل، عشان شكل لايفك يبقى واحد.</li>
+    <li><b>الرسالة المثبّتة:</b> اكتب أي جملة (مثلًا مواعيد لايفاتك) وهي تفضل ظاهرة.</li>
+    <li><b>راجع حالًا:</b> لما تقوم من قدام الكاميرا، شغّلها بضغطة وفيها عداد للوقت.</li>
+  </ul>
+  <div class="shots"><figure><img loading="lazy" src="img/l-banner.jpg" alt="بانر"><figcaption>بانر</figcaption></figure><figure><img loading="lazy" src="img/l-message.jpg" alt="رسالة مثبّتة"><figcaption>رسالة مثبّتة</figcaption></figure><figure><img loading="lazy" src="img/l-brb.jpg" alt="راجع حالًا"><figcaption>راجع حالًا</figcaption></figure></div>
+</section>
+
 <section class="ch" id="scenes">
-  <h2><span class="n">12</span>المشاهد</h2>
+  <h2><span class="n">16</span>المشاهد</h2>
   <p class="lead">بدل ما تحط 5 روابط في OBS: رتّب كذا طبقة مع بعض في مشهد واحد، وخد رابط واحد بس.</p>
   <figure><img loading="lazy" src="img/g-scenes.webp" alt="المشاهد"></figure>
 </section>
 
-<!-- 13 -->
 <section class="ch" id="spotlight">
-  <h2><span class="n">13</span>التعليقات</h2>
+  <h2><span class="n">17</span>التعليقات</h2>
   <p class="lead">اعرض أي تعليق من الشات على الشاشة، واعمل طابور أسئلة تجاوب عليها واحد واحد.</p>
   <ul>
     <li>الاختصارات: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>X</kbd> إظهار/إخفاء، <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> اللي بعده، <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> اللي قبله.</li>
@@ -353,22 +432,36 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <figure><img loading="lazy" src="img/g-spotlight.webp" alt="التعليقات"></figure>
 </section>
 
-<!-- 14 -->
 <section class="ch" id="quiz">
-  <h2><span class="n">14</span>تحدي الأسئلة</h2>
-  <p class="lead">مسابقة في اللايف: السؤال بيظهر على الشاشة، والناس بتجاوب <b>برقم</b> (1، 2، 3، 4) في الشات، وفي الآخر بطل.</p>
+  <h2><span class="n">18</span>تحدي الأسئلة</h2>
+  <p class="lead">مسابقة في اللايف: السؤال بيظهر على الشاشة، والناس بتجاوب <b>برقم</b> (1، 2، 3، 4) في الشات، والنقط بتتجمع لحد ما يطلع البطل.</p>
+  <h3>القواعد</h3>
+  <ul>
+    <li><b>10 أسئلة:</b> السهل بـ 10 نقط، والمتوسط بـ 20، والصعب بـ 30.</li>
+    <li><b>أسرع 3</b> جاوبوا صح بياخدوا <b>+5</b>.</li>
+    <li><b>العجلة:</b> بعد كل سؤال بتلف على اللي جاوبوا صح، واللي تقف عليه نقطه بتتضاعف ×2.</li>
+  </ul>
+  <h3>اللعبة خطوة بخطوة</h3>
   <ol>
-    <li>اختار مجموعة أسئلة (فيه مجموعة جاهزة، وتقدر تعمل مجموعاتك وأسئلتك).</li>
-    <li>دوس <b>ابدأ المسابقة</b>، وبعدين امشي خطوة خطوة: <b>اقفل الإجابات</b> ← <b>العجلة</b> ← <b>الترتيب</b> ← اللي بعده ← <b>أعلن البطل</b>.</li>
-    <li>الخطوة الجاية بالكيبورد: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Q</kbd>.</li>
+    <li>اختار مجموعة أسئلة (فيه مجموعة جاهزة، وتقدر تعمل أسئلتك).</li>
+    <li>دوس <b>اعرض الشرح</b>: شاشة الشرح بتفضل ظاهرة لحد ما تدوس <b>▶ ابدأ اللعبة</b>، وبعدين عدّ 3، 2، 1، يلا.</li>
+    <li><b>قبل كل سؤال:</b> الشاشة بتعرض رقم السؤال ونقطه بس، و<b>السؤال والإجابة الصح بيظهروا عندك انت لوحدك</b> في البرنامج، عشان تشوّق الناس. لما تكون جاهز دوس <b>اعرض السؤال</b>.</li>
+    <li>الوقت بيعدّ <b>بصوت تكة كل ثانية</b>، وفي آخر 5 ثواني التكة بتسرع، ولما الوقت يخلص فيه صوت جرس.</li>
+    <li>بعد الإجابة الصح: <b>العجلة</b>، واللي تقف عليه بيظهر بصورته واسمه و<b>حسبة نقطه</b> خطوة خطوة.</li>
+    <li>بعدها <b>الترتيب</b>: الناس بتتحرك لأماكنها الجديدة بحركة واضحة، وجنب كل واحد ▲ لو طلع أو ▼ لو نزل.</li>
+    <li>في الآخر <b>أعلن البطل</b>.</li>
   </ol>
-  <div class="note tip"><b>قبل اللايف:</b> جرّب بـ "شات تجريبي"، وانسخ رابط اللير وحطه في OBS.</div>
-  <figure><img loading="lazy" src="img/g-quiz.webp" alt="تحدي الأسئلة"></figure>
+  <div class="steps-row"><figure><img loading="lazy" src="img/l-quiz-rules.jpg" alt="① الشرح"><figcaption>① الشرح</figcaption></figure><figure><img loading="lazy" src="img/l-quiz-teaser.jpg" alt="② قبل السؤال"><figcaption>② قبل السؤال</figcaption></figure><figure><img loading="lazy" src="img/l-quiz-question.jpg" alt="③ السؤال"><figcaption>③ السؤال</figcaption></figure><figure><img loading="lazy" src="img/l-quiz-reveal.jpg" alt="④ الإجابة الصح"><figcaption>④ الإجابة الصح</figcaption></figure><figure><img loading="lazy" src="img/l-quiz-wincard.jpg" alt="⑤ فايز العجلة"><figcaption>⑤ فايز العجلة</figcaption></figure><figure><img loading="lazy" src="img/l-quiz-board.jpg" alt="⑥ الترتيب"><figcaption>⑥ الترتيب</figcaption></figure></div>
+  <ul>
+    <li>الخطوة الجاية بزرار واحد، أو بالكيبورد: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Q</kbd> (فعّله الأول من <a href="#settings">الإعدادات ← اختصارات الكيبورد</a>). لو دوست مرتين ورا بعض بسرعة، بتتحسب مرة واحدة.</li>
+    <li>الأصوات <b>مؤثرات بس</b> من غير موسيقى، وتقدر تقفلها أو توطّيها. وشاشة "قبل السؤال" تقدر تقفلها لو مش عاوزها.</li>
+  </ul>
+  <div class="note tip"><b>قبل اللايف:</b> جرّب بـ "شات تجريبي"، وانسخ رابط الطبقة وحطه في OBS.</div>
+  <figure><img loading="lazy" src="img/g-quiz.webp" alt="تحدي الأسئلة في البرنامج"><figcaption>صفحة تحدي الأسئلة في البرنامج.</figcaption></figure>
 </section>
 
-<!-- 15 -->
 <section class="ch" id="battle">
-  <h2><span class="n">15</span>تحدي الفرق</h2>
+  <h2><span class="n">19</span>تحدي الفرق</h2>
   <p class="lead">الجمهور فريقين (أحمر وأزرق)، وكل فريق ليه هداياه. الهدية بتزوّد نقط فريقها، واللي يجمع أكتر قبل الوقت يكسب.</p>
   <ol>
     <li>اختار هدايا كل فريق ونقط كل هدية، وأسامي الفريقين وألوانهم.</li>
@@ -376,19 +469,38 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
     <li>دوس <b>ابدأ</b> (أو <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>). أكبر داعم لكل فريق بيظهر على الشاشة.</li>
   </ol>
   <div class="note tip"><b>قبل اللايف:</b> دوس "هدايا تجريبية" تشوف الشكل، وانسخ رابط الطبقة لـ OBS.</div>
+  <ul>
+    <li><b>تعديل النتيجة:</b> لو عاوز تزوّد أو تنقّص نقط فريق بإيدك، فيه زرار + و − جنب كل فريق.</li>
+    <li><b>شكل المواجهة:</b> الفريقين وش لوش وشريط في النص بيميل ناحية الكسبان.</li>
+  </ul>
   <figure><img loading="lazy" src="img/g-battle.webp" alt="تحدي الفرق"></figure>
 </section>
 
-<!-- 16 -->
-<section class="ch" id="journal">
-  <h2><span class="n">16</span>سجل اللايف</h2>
-  <p class="lead">كل اللي حصل في اللايف: الهدايا، ومين دعم، والأليرتات، و<b>ليه أليرت معيّن ما ظهرش</b>. أول مكان تبص فيه لو حاجة ما اشتغلتش.</p>
-  <figure><img loading="lazy" src="img/g-journal.webp" alt="سجل اللايف"></figure>
+<!-- audience games -->
+<section class="ch" id="games">
+  <h2><span class="n">20</span>ألعاب الجمهور</h2>
+  <p class="lead">ألعاب بتخلّي الناس تتفاعل وتدعم، وكل لعبة ليها طبقة وأزرار تحكم في البرنامج (ابدأ، وقّف، صفّر).</p>
+  <div class="shots"><figure><img loading="lazy" src="img/l-wheel.jpg" alt="عجلة الحظ"><figcaption>عجلة الحظ</figcaption></figure><figure><img loading="lazy" src="img/l-subathon.jpg" alt="السبثون"><figcaption>السبثون</figcaption></figure><figure><img loading="lazy" src="img/l-coinchallenge.jpg" alt="تحدي العملات"><figcaption>تحدي العملات</figcaption></figure><figure><img loading="lazy" src="img/l-auction.jpg" alt="المزاد"><figcaption>المزاد</figcaption></figure><figure><img loading="lazy" src="img/l-giveaway.jpg" alt="السحب على الشات"><figcaption>السحب على الشات</figcaption></figure></div>
+  <ul>
+    <li><b>عجلة الحظ:</b> اكتب الخانات (مثلًا "أغني"، "أعمل تحدي")، والعجلة بتلف بضغطة أو لوحدها مع هدية معينة.</li>
+    <li><b>السبثون:</b> عداد تنازلي للايف، وكل هدية أو متابعة أو مشاركة أو تكبيس بتزوّد وقت. اللايف بيكمل لحد ما العداد يخلص. (4 أشكال)</li>
+    <li><b>تحدي العملات:</b> مسابقة بوقت: مين يبعت عملات أكتر. الأوائل بيظهروا بالترتيب، وفي الآخر البطل بتاج. (3 أشكال)</li>
+    <li><b>المزاد:</b> اكتب الجايزة، واللي يبعت هدايا أكتر في الوقت ده يكسب. لما حد يزايد تطلع حركة "مزايدة أعلى!"، وفي الآخر المطرقة بتخبط.</li>
+    <li><b>السحب على الشات:</b> الناس بتشترك بكلمة في الشات (مثلًا !دخول)، والعدد بيظهر على الشاشة. ولما تدوس "اسحب" الأسامي بتلف ويطلع فايز. تقدر تخليه للمتابعين بس.</li>
+  </ul>
+  <div class="note live"><b>في اللايف:</b> كل الألعاب بتتحفظ لوحدها، فلو البرنامج اتقفل فجأة وفتحته تاني، اللعبة بترجع زي ما كانت.</div>
 </section>
 
-<!-- 17 -->
+<section class="ch" id="journal">
+  <h2><span class="n">21</span>سجل اللايف</h2>
+  <p class="lead">كل اللي حصل في اللايف: الهدايا، ومين دعم، والأليرتات، و<b>ليه أليرت معيّن ما ظهرش</b>. أول مكان تبص فيه لو حاجة ما اشتغلتش.</p>
+  <figure><img loading="lazy" src="img/g-journal.webp" alt="سجل اللايف"></figure>
+  <h3>صورة الشكر بعد اللايف 📸</h3>
+  <p>بعد ما اللايف يخلص، دوس <b>📸 صورة الشكر</b> (في الألعاب ← اللايفات اللي فاتت): البرنامج بيعمل صورة ستوري جاهزة فيها أكبر الداعمين وأرقام اللايف، تنزّلها وتنشرها وتشكر بيها جمهورك. وتقدر تعمل صورة لأي لايف قديم.</p>
+</section>
+
 <section class="ch" id="settings">
-  <h2><span class="n">17</span>الإعدادات</h2>
+  <h2><span class="n">22</span>الإعدادات</h2>
   <figure><img loading="lazy" src="img/g-settings.webp" alt="الإعدادات"></figure>
   <h3>اشتراكي</h3>
   <p>باقتك، ولحد إمتى، وكام يوم فاضل، وكود جهازك، وزرار التجديد.</p>
@@ -416,13 +528,14 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <h3>نسخة احتياطية من الإعدادات</h3>
   <p>بتحفظ كل إعداداتك (الأليرتات، الشاشات، أماكن الفولدرات، الاختصارات) في ملف صغير. احتفظ بيه، ولو غيّرت جهازك أو سطّبت من جديد، ارجعه بضغطة.</p>
   <figure><img loading="lazy" src="img/g-set-backup.webp" alt="النسخة الاحتياطية"></figure>
+  <h3>إيميلك</h3>
+  <p>تقدر تكتب إيميلك (Gmail مثلًا) في الإعدادات، وتختار لو موافق توصلك رسايل مننا. الإيميل بيتحفظ على جهازك.</p>
   <h3>لينك الدعم الخارجي ومعالج الإعداد</h3>
   <p>لو بتستقبل دعم من موقع دعم خارجي، حط لينك الدعم الخارجي والبرنامج يعرضه كأليرت. ومعالج الإعداد ممكن تشغّله تاني في أي وقت.</p>
 </section>
 
-<!-- 18 -->
 <section class="ch" id="onlive">
-  <h2><span class="n">18</span>وانت لايف</h2>
+  <h2><span class="n">23</span>وانت لايف</h2>
   <ul>
     <li><b>البرنامج عمره ما بيقفل وهو مفتوح</b>، ولا في نص لايف. التأكد من الاشتراك بيحصل بس وانت بتفتحه.</li>
     <li><b>وضع اللايف:</b> أول ما تبقى لايف، النقطة اللي على اللوجو بتحمر، وكل حركات البرنامج بتقف عشان الجهاز كله يبقى للبث، وشريط التحديث بيستخبى.</li>
@@ -433,14 +546,15 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   <div class="note live"><b>قبل لايف مهم:</b> افتح البرنامج بدري، ودوس "افحص كل حاجة"، وجرّب أليرت واحد.</div>
 </section>
 
-<!-- 19 -->
 <section class="ch" id="license">
-  <h2><span class="n">19</span>الاشتراك ونقل الترخيص</h2>
+  <h2><span class="n">24</span>الاشتراك ونقل الترخيص</h2>
   <h3>التجربة والاشتراك</h3>
   <ul>
     <li>التجربة <b>14 يوم</b> كاملة من غير أي حدود.</li>
-    <li>لما تخلص: اختار الباقة من <a href="../#pricing">الأسعار</a>، وحوّل، وبلّغنا من <b>"دفعت؟"</b> في البرنامج أو صفحة التفعيل، أو ابعت صورة التحويل واتساب.</li>
-    <li>أول ما نفعّلك، البرنامج يفتح لوحده (أو دوس "تحقق تاني").</li>
+    <li><b>بعد التجربة البرنامج ما بيقفش:</b> بيكمّل ببلاش بالجزء المجاني (الاتصال باللايف، واللوحة الجانبية، والأليرتات، وطبقات أساسية زي هدف التكبيس والتوبات بشكلين وآخر هدية والمشاهدين). الحاجات اللي عليها 🔒 (الألعاب وباقي الطبقات والأشكال، وصورة الشكر، والقراية بصوت) بترجع لما تشترك.</li>
+    <li>عمره ما بيقفل حاجة وانت لايف: لو التجربة خلصت والبرنامج مفتوح، كل حاجة بتفضل شغالة لحد ما تقفله.</li>
+    <li>لما تحب تشترك: اختار الباقة من <a href="../#pricing">الأسعار</a>، وحوّل، وبلّغنا من <b>"دفعت؟"</b> في البرنامج أو صفحة التفعيل، أو ابعت صورة التحويل واتساب.</li>
+    <li>أول ما نفعّلك، دوس <b>"اشتركت؟ تحقق"</b> في الشريط اللي فوق البرنامج وكل حاجة تتفتح على طول.</li>
     <li>إعداداتك وأليرتاتك بتفضل محفوظة طول الوقت.</li>
   </ul>
   <h3>غيّرت الويندوز؟</h3>
@@ -454,9 +568,8 @@ mark { background: rgba(255,204,77,.35); color: inherit; border-radius: 3px; }
   </ol>
 </section>
 
-<!-- 20 -->
 <section class="ch" id="trouble">
-  <h2><span class="n">20</span>عندي مشكلة</h2>
+  <h2><span class="n">25</span>عندي مشكلة</h2>
   <table>
     <tr><th>المشكلة</th><th>الحل</th></tr>
     <tr><td>الأليرت ما ظهرش</td><td>افتح <a href="#journal">سجل اللايف</a>، هتلاقي مكتوب ليه (مثلًا مستني وقت بين كل مرة، أو الشرط ما اتحققش). وتأكد إن صفحة الأليرتات متحطة في OBS والبرنامج مفتوح.</td></tr>
