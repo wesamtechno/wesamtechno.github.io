@@ -29,13 +29,13 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Weso Gaming">
 <!--LD-->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Weso Gaming","url":"https://weso.live/","logo":"https://weso.live/media/weso-logo-256.png","email":"support@weso.live","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@weso.live","telephone":"+201095118181","availableLanguage":["Arabic","English"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Weso Gaming","url":"https://weso.live/","logo":"https://weso.live/media/weso-mark.png","email":"support@weso.live","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@weso.live","telephone":"+201095118181","availableLanguage":["Arabic","English"]}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Weso Live Studio","url":"https://weso.live/en.html","inLanguage":"en"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Weso Live Studio","operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication","description":"TikTok LIVE studio for Windows: alerts that run from your PC, pro stream overlays, a live sidebar, gift battles and a quiz game.","url":"https://weso.live/en.html","image":"https://weso.live/media/live-poster.jpg","inLanguage":["en","ar"],"publisher":{"@type":"Organization","name":"Weso Gaming"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free 14-day trial"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the free trial include everything?","acceptedAnswer":{"@type":"Answer","text":"Yes, the full app for 14 days with no limits. After that it keeps working for free with the free part (LIVE connection, sidebar, alerts and basic overlays), and the extras come back when you subscribe. All your settings and alerts stay saved."}},{"@type":"Question","name":"Can the app stop in the middle of my LIVE?","acceptedAnswer":{"@type":"Answer","text":"No. The app never locks while it is open. The subscription is only checked when you start it."}},{"@type":"Question","name":"How do alerts use no internet?","acceptedAnswer":{"@type":"Answer","text":"Your alert videos live on your PC, and the app plays them into your streaming app on the same machine. The only thing coming from the internet is the LIVE data itself (who sent a gift, for example), which is tiny."}},{"@type":"Question","name":"If I reinstall Windows, do I pay again?","acceptedAnswer":{"@type":"Answer","text":"No. Your device code comes from the PC itself, so when you reinstall the app your subscription comes back by itself."}},{"@type":"Question","name":"I got a new PC. What now?","acceptedAnswer":{"@type":"Answer","text":"In the app on the new PC, press \"Move license\" and enter the WhatsApp number and TikTok account you registered with. The license moves by itself (once every 30 days)."}},{"@type":"Question","name":"Which streaming apps does it work with?","acceptedAnswer":{"@type":"Answer","text":"Any streaming app with a \"Browser Source\" (all the popular ones have it, including TikTok’s official one). Every overlay has a link: copy it, paste it in, done. If anything goes wrong, message us."}},{"@type":"Question","name":"How long does activation take after paying?","acceptedAnswer":{"@type":"Answer","text":"Usually the same day. If you renew while your subscription is still active, the new days are added to what's left."}},{"@type":"Question","name":"Is it safe for my TikTok account?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app only reads public LIVE events (gifts, chat, follows). It never asks for your password and never posts anything in chat for you."}},{"@type":"Question","name":"Can I use my own videos and sounds?","acceptedAnswer":{"@type":"Answer","text":"Yes. Link your alerts folder in the \"Gallery\", then pick the video, sound or image for each gift or event. The app plays them right from where they are on your PC."}},{"@type":"Question","name":"Is the app available in English?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Settings → Language pick Arabic or English for the app, and separately for your stream pages. So the app can be in English while your stream is in Arabic, or the other way round."}},{"@type":"Question","name":"What if something goes wrong?","acceptedAnswer":{"@type":"Answer","text":"Open \"Ready for LIVE?\" in the LIVE Panel and it tells you what's missing. If that doesn't solve it, check the troubleshooting chapter of the guide or message us on WhatsApp."}},{"@type":"Question","name":"I’m a Habab Agency member. Do I get a special price?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Pricing choose \"Habab Agency members\" and enter the agency code you get from the agency when you subscribe. The special price lasts as long as you’re an agency member."}},{"@type":"Question","name":"Can I pay from outside Egypt?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose \"US dollar\" in pricing and message us on WhatsApp, and we'll send you a payment method that works in your country."}}]}</script>
 <!--/LD-->
-<link rel="icon" type="image/svg+xml" href="media/weso-logo.svg">
-<link rel="apple-touch-icon" href="media/weso-logo-256.png">
+<link rel="icon" type="image/png" href="media/weso-mark.png">
+<link rel="apple-touch-icon" href="media/weso-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@700;900&display=swap">
@@ -422,6 +422,20 @@ body { background: var(--bg); }
 @media (max-width: 1060px) { .stage3d { transform: none; height: auto; margin: 10px 0 0; perspective: none; } .stack { position: relative; transform: none !important; display: grid; } .layer { position: relative; inset: auto; } .l-dash { width: 100%; height: auto; aspect-ratio: 1440/901; top: auto; left: auto; transform: none; } .l-stream, .l-live { display: none; } .l-chip { position: absolute; top: -14px; left: 10px; transform: none; } .l-alert { position: absolute; top: auto; bottom: -18px; left: auto; right: 10px; transform: none; width: 200px; } }
 .final .ring { opacity: .9; }
 @media (min-width: 1061px) { html[dir="ltr"] .stage3d { transform: scale(.82); transform-origin: left center; } }
+/* ---------------- المشهد 3D (مكتب الستريمر) ---------------- */
+.scene3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; transition: opacity .2s linear; }
+html.has3d .hero .stage3d { visibility: hidden; }
+html, body { overflow-x: clip; }
+@media (max-width: 900px) { html.has3d .hero .wrap > div:first-child::before, .deck-promo .txt::before { inset: -40px 0; } html.has3d .hero .stage3d { display: none; } html.has3d .hero { padding-top: 40vh; } }
+html.has3d .title, html.has3d .sub, html.has3d .kicker { text-shadow: 0 2px 22px rgba(6,7,11,.95), 0 0 2px rgba(6,7,11,.9); }
+html.has3d .hero .wrap > div:first-child { position: relative; }
+html.has3d .hero .wrap > div:first-child::before { content: ''; position: absolute; inset: -60px -90px; z-index: -1; background: radial-gradient(closest-side, rgba(6,7,11,.8), rgba(6,7,11,.45) 60%, rgba(6,7,11,0)); pointer-events: none; }
+.deck-promo { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; min-height: 80vh; }
+.deck-promo .txt { position: relative; }
+.deck-promo .txt::before { content: ''; position: absolute; inset: -50px -70px; z-index: -1; background: radial-gradient(closest-side, rgba(6,7,11,.8), rgba(6,7,11,0)); }
+.deck-promo .free { display: inline-flex; padding: 6px 14px; border-radius: 999px; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.35); color: #9ff3cf; font-weight: 700; font-size: 14px; }
+.deck-promo img.ic { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 14px; }
+@media (max-width: 900px) { .deck-promo { grid-template-columns: 1fr; min-height: 0; padding-top: 40vh; } }
 </style>
 </head>
 <body>
@@ -432,9 +446,9 @@ body { background: var(--bg); }
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Weso Live Studio: back to top"><img class="logo" src="media/weso-logo.svg" alt="" width="36" height="36"><span>Weso Live Studio<br><small>by Weso Gaming</small></span></a>
+    <a class="brand" href="#top" aria-label="Weso Live Studio: back to top"><img class="logo" src="media/weso-mark.png" alt="" width="36" height="36" style="border-radius:9px"><span>Weso Live Studio<br><small>by Weso Gaming</small></span></a>
     <nav class="links" id="siteNav" aria-label="Page sections">
-      <a href="#demo">Demo</a><a href="#features">Features</a><a href="#layers">Looks</a><a href="#gallery">Inside the app</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#support">Support</a><a href="guide/">Guide</a>
+      <a href="#demo">Demo</a><a href="#features">Features</a><a href="#layers">Looks</a><a href="#gallery">Inside the app</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#support">Support</a><a href="guide/">Guide</a><a href="deck/" style="color:#7ee8fa;font-weight:700">Weso Deck</a>
     </nav>
     <a class="lang-sw" href="./" hreflang="ar" lang="ar" data-lang-to="ar">العربية</a>
     <a class="btn primary dl" href="#">Download free</a>
@@ -649,6 +663,20 @@ body { background: var(--bg); }
 </section>
 
 <!-- ====================== الأسعار ====================== -->
+<!-- ====================== Weso Deck ====================== -->
+<section class="block" id="deckpromo">
+  <div class="wrap deck-promo">
+    <div class="txt reveal">
+      <img class="ic" src="deck/media/deck-icon.png" alt="" width="64" height="64">
+      <span class="free">✦ New · Free</span>
+      <h2 class="title" style="margin-top:12px">Weso Deck: your old phone becomes a control deck</h2>
+      <p class="sub">Turn a phone or tablet into glowing buttons that control your PC and streaming app: audio, music, apps and scenes. It connects to Weso Live Studio by itself.</p>
+      <div class="cta-row"><a class="btn primary big" href="deck/">Learn more · Free download</a></div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
 <section class="block" id="pricing">
   <div class="wrap">
     <div class="center">
@@ -1064,6 +1092,26 @@ body { background: var(--bg); }
   }
   loadStats();
 })();
+</script>
+<script type="module">
+import { init } from './js/site3d.js';
+const big = matchMedia('(max-width: 900px)').matches;
+init({
+  keys: true,
+  shots: { main: 'media/app-live.webp', stream: 'media/live-poster.webp', phone: 'media/deck-phone.webp' },
+  stops: [
+    { at: 0, pos: big ? [0.6, 1.6, 3.6] : [-0.9, 1.35, 4.0], look: big ? [-0.1, 0.05, -0.4] : [-1.3, 0.62, -0.4], dim: 0 },
+    { el: '#promo', pos: [0.2, 1.6, 3.4], look: [-0.1, 0.7, -0.5], dim: .72 },
+    { el: '#try', pos: [-1.6, 1.3, 2.2], look: [-0.2, 0.6, -0.4], dim: .7 },
+    { el: '#features', pos: [-0.55, 0.95, 1.75], look: [-0.15, 0.72, -0.55], dim: .6 },
+    { el: '#layers', pos: [0.35, 0.85, 1.3], look: [1.3, 0.66, -0.38], dim: .6 },
+    { el: '#gallery', pos: [2.0, 1.4, 2.4], look: [0.2, 0.6, -0.4], dim: .7 },
+    { el: '#deckpromo', off: .1, pos: big ? [-0.75, 0.7, 2.0] : [-1.25, 0.78, 2.15], look: big ? [-1.1, 0.35, 0.05] : [-1.6, 0.36, 0.05], dim: 0 },
+    { el: '#pricing', pos: [0, 2.3, 3.8], look: [0, 0.5, -0.5], dim: .72 },
+    { el: '#faq', pos: [-1.8, 1.6, 3.0], look: [0, 0.5, -0.5], dim: .72 },
+    { at: 1, pos: [-0.9, 1.35, 4.0], look: [-1.3, 0.62, -0.4], dim: .3 }
+  ]
+});
 </script>
 </body>
 </html>
