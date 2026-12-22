@@ -164,6 +164,8 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
 .drawer { position: fixed; top: 12px; bottom: 12px; left: 12px; width: min(420px, calc(100% - 24px)); z-index: 21; display: flex; flex-direction: column; border-radius: 22px; background: linear-gradient(180deg, rgba(34, 28, 68, .96), rgba(16, 13, 34, .97)); border: 1px solid rgba(124,92,255,.35); box-shadow: 0 30px 80px rgba(0,0,0,.6); transform: translateX(calc(-100% - 24px)); transition: transform .28s cubic-bezier(.2,.8,.2,1); }
 .drawer.on { transform: none; }
 .d-head { padding: 20px 20px 16px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); }
+.av { position: relative; overflow: hidden; }
+.av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .d-head .av { width: 46px; height: 46px; border-radius: 14px; font-size: 18px; }
 .d-head .t { flex: 1; min-width: 0; }
 .d-head b { font-size: 17px; display: block; }
@@ -395,9 +397,13 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
   function avatar(d) {
     let h = 0; const s = String(d.id || d.name || ''); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
     const [a, b] = AV[h % AV.length];
-    const ch = (String(d.name || '').trim()[0] || '؟').toUpperCase();
-    return { bg: `linear-gradient(135deg, ${a}, ${b})`, ch };
+    const ch = (String(d.name || d.live || d.tiktok || '').trim()[0] || '؟').toUpperCase();
+    return { bg: `linear-gradient(135deg, ${a}, ${b})`, ch, pic: d.avatar || '' };
   }
+  // الحرف تحت والصورة فوقه: لو الصورة ما فتحتش (تيك توك بيوقف اللينك بعد فترة) بتتشال والحرف يبان
+  const avIn = (av) => esc(av.ch) + (av.pic ? `<img src="${esc(av.pic)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '');
+  document.addEventListener('error', (e) => { const t = e.target; if (t && t.tagName === 'IMG' && t.parentElement && t.parentElement.classList.contains('av')) t.remove(); }, true);
+  const handle = (d) => d.live || d.tiktok || '';
 
   async function load() {
     $('refreshBtn').disabled = true;
@@ -470,7 +476,7 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
     const q = $('q').value.trim().toLowerCase();
     const rows = DATA.devices.filter(d =>
       (filter === 'all' || (filter === 'paid' ? d.paid : filter === 'lead' ? d.lead : filter === 'soon' ? d.soon : d.state === filter)) &&
-      (!q || [d.name, d.phone, d.id, d.tiktok].join(' ').toLowerCase().includes(q)));
+      (!q || [d.name, d.phone, d.id, d.tiktok, d.live].join(' ').toLowerCase().includes(q)));
     renderList.rows = rows;
     $('count').textContent = rows.length ? `${fmt(rows.length)} عميل` : '';
     if (!rows.length) {
@@ -489,9 +495,9 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
       const av = avatar(d);
       return `<div class="tr ${picked.has(d.id) ? 'sel' : ''} ${d.paid ? 'paid' : ''}">
         <input class="chk" type="checkbox" data-pick="${esc(d.id)}" ${picked.has(d.id) ? 'checked' : ''} aria-label="اختار ${esc(d.name || d.id)}">
-        <div class="who"><span class="av" style="background:${av.bg}">${esc(av.ch)}</span><div class="t">
+        <div class="who"><span class="av" style="background:${av.bg}">${avIn(av)}</span><div class="t">
           <b class="${d.name ? '' : 'none'}">${esc(d.name || 'من غير اسم')}${d.paid ? '<span class="tag">💳 دفع</span>' : ''}</b>
-          <span class="code" data-copy="${esc(d.id)}" title="دوس للنسخ">${d.tiktok ? `<span class="tk">@${esc(d.tiktok)}</span> · ` : ''}${esc(d.id)}</span></div></div>
+          <span class="code" data-copy="${esc(d.id)}" title="دوس للنسخ">${handle(d) ? `<span class="tk">@${esc(handle(d))}</span> · ` : ''}${esc(d.id)}</span></div></div>
         <div class="st"><div class="l"><span class="pill ${cls}">${label}</span>${left}</div>${d.state === 'blocked' ? '' : `<div class="meter"><i style="width:${pct}%;background:${col}"></i></div>`}</div>
         <div class="ph owner-only ${d.phone ? '' : 'none'}">${esc(d.phone || '—')}</div>
         <div class="seen ${d.seen ? '' : 'none'}">${esc(d.seen || '—')}<small>${d.version ? 'نسخة ' + esc(String(d.version).replace(/-beta\.\d+$/, '')) : ''}</small></div>
@@ -517,9 +523,10 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
   function renderPayments() {
     const p = DATA.payments;
     $('payList').innerHTML = p.length ? p.map(x => {
-      const av = avatar({ id: x.id, name: x.name });
+      const dev = DATA.devices.find(d => d.id === x.id) || {};
+      const av = avatar({ id: x.id, name: x.name, live: dev.live, avatar: dev.avatar });
       return `<div class="tr"><span class="mono">${esc(x.date)}</span>
-        <div class="who"><span class="av" style="background:${av.bg}">${esc(av.ch)}</span><div class="t"><b>${esc(x.name || 'من غير اسم')}</b><span class="code" data-copy="${esc(x.id)}" title="دوس للنسخ">${esc(x.id)}</span></div></div>
+        <div class="who"><span class="av" style="background:${av.bg}">${avIn(av)}</span><div class="t"><b>${esc(x.name || 'من غير اسم')}</b><span class="code" data-copy="${esc(x.id)}" title="دوس للنسخ">${esc(x.id)}</span></div></div>
         <span>${esc(x.plan)}</span><span style="color:var(--ink2)">${esc(x.method)}</span><span class="amt">${fmt(x.amount)} ج</span><span class="mono">${esc(x.until)}</span></div>`;
     }).join('') : '<div class="empty"><b>لسه مفيش مدفوعات</b>أول ما تفعّل حد هيتسجل هنا.</div>';
   }
@@ -605,7 +612,7 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
     cur = many ? { id: '', state: 'trial', plan: '' } : DATA.devices.find(d => d.id === id);
     if (!cur) return;
     const av = many ? { bg: 'var(--grad)', ch: String(many.length) } : avatar(cur);
-    $('dAv').style.background = av.bg; $('dAv').textContent = av.ch;
+    $('dAv').style.background = av.bg; $('dAv').innerHTML = avIn(av);
     $('dName').textContent = many ? `تفعيل ${many.length} عميل مرة واحدة` : (cur.name || 'من غير اسم');
     $('dId').textContent = many ? 'نفس الباقة والمبلغ لكلهم' : cur.id;
     const pn = !many && cur.paid ? String(cur.paidNote || '').split('|')[0].replace(/^دفع\s*\([^)]*\):\s*/, '').trim() : '';
