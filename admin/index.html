@@ -622,9 +622,10 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
     plan = said && said !== 'مدى الحياة' ? said : cur.plan && PLANS.some(p => p[0] === cur.plan) && cur.plan !== 'مدى الحياة' ? cur.plan : 'سنة';
     dur.mode = 'days'; dur.days = 30; dur.date = '';
     $('durLbl').textContent = 'المدة';
-    method = 'إنستاباي';
+    // المبلغ بيبدأ بصفر (هدية) وعمره ما بيتكتب لوحده من سعر الباقة: صاحب البرنامج يكتب اللي وصله فعلًا
+    method = 'هدية';
     $('dNote').value = '';
-    $('dAmount').value = '';
+    $('dAmount').value = '0';
     drawPlans();
     $('dMethods').innerHTML = METHODS.map(m => `<button class="${m === method ? 'on' : ''}" data-m="${m}" type="button">${m}</button>`).join('');
     $('dMethods').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { method = b.dataset.m; $('dMethods').querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); }));
@@ -634,8 +635,7 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
     const custom = plan === 'custom';
     $('dPlans').innerHTML = PLANS.map(([n, price]) => `<button class="plan ${n === plan ? 'on' : ''}" data-p="${n}" type="button"><b>${n}</b><span>${price ? fmt(price) + ' ج' : 'مجانًا / خاص'}</span></button>`).join('') +
       `<button class="plan ${custom ? 'on' : ''}" data-p="custom" type="button" style="grid-column:span 2"><b>✎ مدة تانية</b><span>إنت تحدد: عدد أيام أو لحد تاريخ</span></button>`;
-    $('dPlans').querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { plan = b.dataset.p; $('dAmount').value = (PLANS.find(p => p[0] === plan) || [])[1] || 0; drawPlans(); }));
-    if (!$('dAmount').value || document.activeElement !== $('dAmount')) $('dAmount').value = custom ? ($('dAmount').value || 0) : (PLANS.find(p => p[0] === plan) || [])[1] || 0;
+    $('dPlans').querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { plan = b.dataset.p; drawPlans(); }));
     $('durBox').hidden = !custom;
     const ext = cur && cur.state === 'active' && cur.untilMs > Date.now();
     const base = ext ? cur.untilMs : Date.now();
@@ -653,6 +653,14 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
     $('dGo').disabled = !ok;
     $('dGo').textContent = !ok ? 'اختار المدة' : cur.state === 'active' ? 'جدّد الاشتراك' : (many ? `فعّل الـ ${many.length}` : 'فعّل');
   }
+  // كتب مبلغ وطريقة الدفع لسه «هدية»: نحوّلها لإنستاباي، ولو رجّعه صفر ترجع هدية
+  $('dAmount').addEventListener('input', () => {
+    const paid = Number($('dAmount').value) > 0, want = paid && method === 'هدية' ? 'إنستاباي' : !paid && method === 'إنستاباي' ? 'هدية' : '';
+    if (!want) return;
+    method = want;
+    $('dMethods').querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x.dataset.m === want));
+  });
+  $('dAmount').addEventListener('focus', () => $('dAmount').select());
   function closeDrawer() { $('scrim').classList.remove('on'); $('drawer').classList.remove('on'); }
 
   $('dGo').addEventListener('click', async () => {
