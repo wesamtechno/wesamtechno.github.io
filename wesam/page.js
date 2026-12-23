@@ -11,18 +11,29 @@
   // ---------------- زرار نسخ اللينك ----------------
   const toast = document.getElementById('toast');
   document.getElementById('share').addEventListener('click', async () => {
-    const url = 'https://weso.live/wesam/';
+    const url = location.origin + location.pathname.replace(/index\.html$/, '');
     try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title: 'Weso Gaming', url }); return; }
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title: document.title, url }); return; }
       await navigator.clipboard.writeText(url);
     } catch (e) { /* المستخدم قفل نافذة المشاركة أو النسخ مش مسموح */ return; }
     toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1600);
   });
 
+  // ---------------- فيديو الخلفية (لو موجود) ----------------
+  const vid = document.getElementById('bgv');
+  if (vid) {
+    const snd = document.getElementById('snd');
+    const tryPlay = () => { const p = vid.play(); if (p && p.catch) p.catch(() => {}); };
+    tryPlay();
+    document.addEventListener('visibilitychange', () => { if (document.hidden) vid.pause(); else tryPlay(); });
+    addEventListener('pageshow', tryPlay);
+    if (snd) snd.addEventListener('click', () => { vid.muted = !vid.muted; snd.classList.toggle('on', !vid.muted); snd.setAttribute('aria-pressed', String(!vid.muted)); if (!vid.muted) tryPlay(); });
+  }
+
   // ---------------- هدايا وقلوب طايرة في الخلفية ----------------
   const cv = document.getElementById('fx');
-  const ctx = cv.getContext('2d');
-  if (!ctx || reduce) { cv.remove(); return; }
+  const ctx = cv && cv.getContext('2d');
+  if (!ctx || reduce || vid) { if (cv) cv.remove(); return; } // مع الفيديو مفيش داعي للإيموجي
   const EM = ['❤️', '🌹', '🎁', '⭐', '💎', '🎮', '🔥', '👑'];
   let W = 0, H = 0, dpr = 1, parts = [], last = 0, running = true;
   const sprites = {};
