@@ -123,6 +123,8 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
 .meter { height: 4px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden; max-width: 150px; }
 .meter i { display: block; height: 100%; border-radius: 4px; }
 .ph { direction: ltr; text-align: right; font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+[data-copy].ml { display: block; font-size: 11.5px; color: var(--muted); cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph { min-width: 0; }
 .ph.none, .seen.none { color: var(--muted); }
 .seen { font-size: 12.5px; color: var(--ink2); display: grid; }
 .seen small { color: var(--muted); font-size: 11.5px; }
@@ -413,8 +415,8 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
   }
 
   function counts() {
-    const c = { all: 0, active: 0, trial: 0, lead: 0, expired: 0, blocked: 0, soon: 0, paid: 0 };
-    DATA.devices.forEach(d => { c.all++; c[d.state]++; if (d.lead) c.lead++; if (d.soon) c.soon++; if (d.paid) c.paid++; });
+    const c = { all: 0, active: 0, trial: 0, lead: 0, expired: 0, blocked: 0, soon: 0, paid: 0, nomail: 0 };
+    DATA.devices.forEach(d => { c.all++; c[d.state]++; if (d.lead) c.lead++; if (d.soon) c.soon++; if (d.paid) c.paid++; if (!d.emailOk) c.nomail++; });
     return c;
   }
 
@@ -469,14 +471,14 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
 
   function renderList() {
     const c = counts();
-    const segs = view === 'paid' ? [] : [['all', 'الكل'], ['trial', 'تجربة'], ['active', 'مفعّل'], ['soon', 'هيخلص قريب'], ['lead', 'تجربة خلصت'], ['blocked', 'موقوف']];
+    const segs = view === 'paid' ? [] : [['all', 'الكل'], ['trial', 'تجربة'], ['active', 'مفعّل'], ['soon', 'هيخلص قريب'], ['lead', 'تجربة خلصت'], ['blocked', 'موقوف'], ...(isHelper() ? [] : [['nomail', 'من غير إيميل']])];
     $('seg').hidden = !segs.length;
     $('seg').innerHTML = segs.map(([k, t]) => `<button class="${filter === k ? 'on' : ''}" data-k="${k}" type="button">${t}<i>${c[k] || 0}</i></button>`).join('');
     $('seg').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { filter = b.dataset.k; render(); }));
     const q = $('q').value.trim().toLowerCase();
     const rows = DATA.devices.filter(d =>
-      (filter === 'all' || (filter === 'paid' ? d.paid : filter === 'lead' ? d.lead : filter === 'soon' ? d.soon : d.state === filter)) &&
-      (!q || [d.name, d.phone, d.id, d.tiktok, d.live].join(' ').toLowerCase().includes(q)));
+      (filter === 'all' || (filter === 'paid' ? d.paid : filter === 'lead' ? d.lead : filter === 'soon' ? d.soon : filter === 'nomail' ? !d.emailOk : d.state === filter)) &&
+      (!q || [d.name, d.phone, d.email, d.id, d.tiktok, d.live].join(' ').toLowerCase().includes(q)));
     renderList.rows = rows;
     $('count').textContent = rows.length ? `${fmt(rows.length)} عميل` : '';
     if (!rows.length) {
@@ -499,7 +501,7 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
           <b class="${d.name ? '' : 'none'}">${esc(d.name || 'من غير اسم')}${d.paid ? '<span class="tag">💳 دفع</span>' : ''}</b>
           <span class="code" data-copy="${esc(d.id)}" title="دوس للنسخ">${handle(d) ? `<span class="tk">@${esc(handle(d))}</span> · ` : ''}${esc(d.id)}</span></div></div>
         <div class="st"><div class="l"><span class="pill ${cls}">${label}</span>${left}</div>${d.state === 'blocked' ? '' : `<div class="meter"><i style="width:${pct}%;background:${col}"></i></div>`}</div>
-        <div class="ph owner-only ${d.phone ? '' : 'none'}">${esc(d.phone || '—')}</div>
+        <div class="ph owner-only ${d.phone || d.email ? '' : 'none'}">${esc(d.phone || '—')}${d.email ? `<span class="ml" data-copy="${esc(d.email)}" title="${esc(d.email)} (دوس للنسخ)">${d.emailOk ? '✓ ' : ''}${esc(d.email)}</span>` : ''}</div>
         <div class="seen ${d.seen ? '' : 'none'}">${esc(d.seen || '—')}<small>${d.version ? 'نسخة ' + esc(String(d.version).replace(/-beta\.\d+$/, '')) : ''}</small></div>
         <div class="acts">
           ${d.wa ? `<a class="ib wa" href="${esc(d.wa)}" target="_blank" rel="noopener" data-tip="كلّمه واتساب"><svg><use href="#i-wa"/></svg></a>` : ''}
@@ -694,7 +696,7 @@ button.kpi:hover { transform: translateY(-2px); border-color: var(--line2); }
   document.addEventListener('click', async (e) => {
     const code = e.target.closest('[data-copy]');
     if (!code) return;
-    try { await navigator.clipboard.writeText(code.dataset.copy); toast('اتنسخ كود الجهاز'); } catch (err) {}
+    try { await navigator.clipboard.writeText(code.dataset.copy); toast(code.classList.contains('ml') ? 'اتنسخ الإيميل' : 'اتنسخ كود الجهاز'); } catch (err) {}
   });
 
   // ===== إجراءات الصف =====

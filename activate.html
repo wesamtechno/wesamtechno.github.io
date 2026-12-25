@@ -13,7 +13,9 @@
   // ✏️ رابط سيرفر الترخيص (نفس اللي في البرنامج)
   const SERVER_URL = 'https://script.google.com/macros/s/AKfycbxaHOhO0le_SUZel77AjgKNtoXZdpfXs_aotr90dal5_ITNs9syr4JakdcpZ6vxCcbe9Q/exec';
   const WHATSAPP = 'weso.live';
+  const GOOGLE_ID = '107127132132-sh9b0qbar7qfrf8o43e9j3l492j8n4em.apps.googleusercontent.com';   // رقم زرار جوجل (مش سر)
 </script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root {
   --bg: #07080c; --panel: #11121a; --panel2: #161722; --line: #23253a; --line2: #2f3250;
@@ -56,6 +58,13 @@ label b { color: var(--ink2); font-weight: 600; }
 .done h2 { margin: 0; font-family: var(--display); font-weight: 900; font-size: 26px; }
 .foot { text-align: center; font-size: 14px; color: var(--muted); }
 .foot a { color: var(--violet2); }
+.or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line2); }
+#gBtn { display: grid; justify-items: center; min-height: 44px; }
+.who { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid rgba(52,211,153,.45); background: rgba(52,211,153,.1); border-radius: 12px; padding: 11px 14px; }
+.who span { direction: ltr; overflow: hidden; text-overflow: ellipsis; }
+.lnk { font: inherit; font-size: 14px; color: var(--violet2); background: none; border: 0; padding: 0; cursor: pointer; }
+.code { font-family: var(--mono); font-size: 24px; letter-spacing: .3em; text-align: center; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -72,18 +81,22 @@ label b { color: var(--ink2); font-weight: 600; }
   <section id="vTrial">
     <div style="display:grid;gap:8px;margin-bottom:18px;">
       <h1>جرّب البرنامج 14 يوم مجانًا</h1>
-      <p class="lede">اكتب بياناتك وهتبدأ التجربة، والبرنامج هيفتح لوحده. مش محتاج تدفع حاجة دلوقتي.</p>
+      <p class="lede">سجّل بجوجل أو بإيميلك، والبرنامج هيفتح لوحده. مش محتاج تدفع حاجة.</p>
     </div>
     <form class="card" id="fTrial" novalidate>
       <label><b>كود جهازك</b><input class="in dev" id="dev" name="dev" placeholder="WESO-XXXX-XXXX-XXXX-XXXX" maxlength="24" autocomplete="off" spellcheck="false"></label>
+      <div class="who" id="gWho" hidden><span id="gMail"></span><button class="lnk" id="gOut" type="button">غيّره</button></div>
+      <div id="gBox" style="display:grid;gap:14px"><div id="gBtn"></div><div class="or">أو بالإيميل</div>
+        <label><b>الإيميل</b><input class="in ltr" id="email" name="email" type="email" maxlength="80" autocomplete="email" placeholder="name@gmail.com"></label></div>
       <label><b>اسمك</b><input class="in" id="name" name="name" maxlength="60" autocomplete="name" required></label>
       <div class="row2">
         <label><b>رقم الواتساب</b><input class="in ltr" id="phone" name="phone" maxlength="20" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" required></label>
         <label><b>حسابك على تيك توك</b><input class="in ltr" id="tiktok" name="tiktok" maxlength="40" placeholder="@username" autocomplete="off" spellcheck="false" required></label>
       </div>
-      <label><b>الإيميل</b> (اختياري)<input class="in ltr" id="email" name="email" type="email" maxlength="80" autocomplete="email"></label>
-      <button class="btn" id="goTrial" type="submit">ابدأ التجربة المجانية</button>
-      <p class="hint">رقم الواتساب وحساب تيك توك هنحتاجهم لو نقلت ترخيصك لكمبيوتر جديد بعدين، فاكتبهم صح.</p>
+      <label id="codeRow" hidden><b id="codeLbl"></b><input class="in code ltr" id="code" maxlength="16" inputmode="numeric" autocomplete="one-time-code" placeholder="000000"></label>
+      <button class="btn" id="goTrial" type="submit">ابعتلي الكود</button>
+      <button class="lnk" id="resend" type="button" hidden>ابعت الكود تاني</button>
+      <p class="hint">بنستخدم بياناتك عشان نوصلك وترجّع اشتراكك لو غيّرت جهازك، ومش بنديها لحد. <a href="privacy.html" style="color:var(--violet2)">الخصوصية</a></p>
       <div class="msg" id="mTrial" role="status"></div>
     </form>
   </section>
@@ -99,6 +112,10 @@ label b { color: var(--ink2); font-weight: 600; }
       <div class="row2">
         <label><b>الباقة</b><select class="in" id="plan"><option>سنة (عرض الإطلاق)</option><option>3 شهور</option><option>شهر</option></select></label>
         <label><b>طريقة الدفع</b><select class="in" id="method"><option>إنستاباي</option><option>فودافون كاش</option><option>لينك الدعم</option></select></label>
+      </div>
+      <div class="row2">
+        <label><b>اسمك</b><input class="in" id="name2" maxlength="60" autocomplete="name"></label>
+        <label><b>رقم الواتساب</b><input class="in ltr" id="phone2" maxlength="20" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" required></label>
       </div>
       <label><b>رقم التحويل أو اسم المحوّل</b> <small>(اختياري)</small><input class="in" id="ref" maxlength="60"></label>
       <button class="btn" id="goPaid" type="submit">بلّغنا إنك دفعت</button>
@@ -144,44 +161,100 @@ label b { color: var(--ink2); font-weight: 600; }
   }
   const ERR = {
     need_name_phone: 'اكتب اسمك ورقم واتساب صحيح.',
+    need_tiktok: 'اكتب اسم حسابك على تيك توك.',
+    bad_email: 'الإيميل مش مكتوب صح. راجعه وجرّب تاني.',
+    bad_code: 'الكود مش صح. راجع آخر رسالة وصلتك.',
+    code_expired: 'الكود ده خلص وقته. دوس "ابعت الكود تاني".',
+    code_wait: 'بعتنا كذا كود قبل كده. راجع الإيميل وفولدر الـ Spam، أو سجّل بجوجل.',
+    mail_full: 'مش قادرين نبعت إيميلات دلوقتي. سجّل بجوجل من الزرار اللي فوق.',
+    mail_failed: 'الرسالة ما اتبعتتش. راجع الإيميل، أو سجّل بجوجل.',
+    google_again: 'دخول جوجل خلص وقته. سجّل بجوجل تاني.',
+    trial_used: 'رقم الواتساب ده خد تجربة قبل كده. لو غيّرت جهازك، انقل ترخيصك من شاشة البرنامج.',
+    email_used: 'الإيميل ده خد تجربة قبل كده. لو غيّرت جهازك، انقل ترخيصك من شاشة البرنامج.',
     bad_device: 'كود الجهاز مش صحيح. انسخه من البرنامج زي ما هو.',
     busy: 'فيه زحمة دلوقتي، جرّب كمان شوية.',
     server_not_ready: 'الخدمة لسه بتتجهّز، جرّب بعد دقيقة.'
   };
 
-  $('fTrial').addEventListener('submit', async (e) => {
-    e.preventDefault();
+  // ===== التسجيل: جوجل، أو إيميل + كود =====
+  const digits = (t) => String(t).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0);   // أرقام الكيبورد العربي
+  let gToken = '', codeFor = '', resendAt = 0;
+  function label() { $('goTrial').textContent = gToken || codeFor ? 'ابدأ التجربة المجانية' : 'ابعتلي الكود'; }
+  function setGoogle(token, mail, name) {
+    gToken = token; codeFor = '';
+    $('gWho').hidden = !token; $('gBox').hidden = Boolean(token); $('codeRow').hidden = true; $('resend').hidden = true;
+    $('gMail').textContent = token ? '✓ ' + mail : '';
+    if (name && !$('name').value) $('name').value = name;
+    label(); $('mTrial').className = 'msg';
+    if (token) ($('name').value ? $('phone') : $('name')).focus();
+  }
+  function onGoogle(r) {
+    try {
+      const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))));
+      setGoogle(r.credential, String(p.email || ''), String(p.name || ''));
+    } catch (e) { say($('mTrial'), 'bad', 'دخول جوجل ما كملش. جرّب تاني، أو سجّل بالإيميل.'); }
+  }
+  $('gOut').addEventListener('click', () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} setGoogle('', '', ''); });
+  (function gBtn(n) {
+    if (window.google && google.accounts && google.accounts.id) {
+      google.accounts.id.initialize({ client_id: GOOGLE_ID, callback: onGoogle });
+      google.accounts.id.renderButton($('gBtn'), { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'continue_with', locale: 'ar', width: 280 });
+    } else if (n < 60) setTimeout(() => gBtn(n + 1), 200);
+    else $('gBtn').textContent = 'زرار جوجل ما ظهرش. سجّل بالإيميل من تحت.';
+  })(0);
+  async function askCode(m, dev, email) {
+    const left = Math.ceil((resendAt - Date.now()) / 1000);
+    if (left > 0 && codeFor === email) return say(m, 'bad', `استنى ${left} ثانية وابعته تاني.`);
+    say(m, '', 'بنبعت الكود...');
+    const r = await post({ action: 'mail_code', deviceId: dev, email });
+    if (gToken) return;   // دخل بجوجل والكود لسه بيتبعت
+    if (!r || r.ok !== true) return say(m, 'bad', ERR[r && r.error] || 'الكود ما اتبعتش. جرّب تاني، أو سجّل بجوجل.');
+    codeFor = email; resendAt = Date.now() + 45000;
+    $('codeRow').hidden = false; $('resend').hidden = false; $('codeLbl').textContent = 'الكود اللي وصلك على ' + email;
+    $('code').value = ''; $('code').focus(); label();
+    say(m, 'ok', 'بعتنالك الكود.', 'لو مش لاقيه بص في الـ Spam.');
+  }
+  $('email').addEventListener('input', () => { if (codeFor && $('email').value.trim().toLowerCase() !== codeFor) { codeFor = ''; $('codeRow').hidden = true; $('resend').hidden = true; label(); $('mTrial').className = 'msg'; } });
+  async function trial(resend) {
     const m = $('mTrial');
-    const dev = $('dev').value.trim().toUpperCase();
-    const name = $('name').value.trim(), phone = $('phone').value.trim(), tiktok = $('tiktok').value.trim().replace(/^@+/, '');
-    if (!DEV_RE.test(dev)) return say(m, 'bad', 'كود الجهاز مش صحيح.', 'افتح البرنامج ودوس "نسخ الكود" وألصقه هنا (بيبدأ بـ WESO-).');
+    const dev = $('dev').value.trim().toUpperCase(), email = $('email').value.trim().toLowerCase();
+    const name = $('name').value.trim(), phone = digits($('phone').value.trim()), tiktok = $('tiktok').value.trim().replace(/^@+/, ''), code = digits($('code').value).replace(/\D/g, '');
+    if (!DEV_RE.test(dev)) return say(m, 'bad', 'كود الجهاز مش صحيح.', 'الكود مكتوب تحت في شاشة البرنامج (بيبدأ بـ WESO-). دوس "نسخ" وألصقه هنا.');
+    if (!gToken && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say(m, 'bad', 'سجّل بجوجل، أو اكتب إيميلك صح.');
     if (name.length < 2) return say(m, 'bad', 'اكتب اسمك.');
     if (phone.replace(/\D/g, '').length < 8) return say(m, 'bad', 'اكتب رقم واتساب صحيح.');
-    if (!tiktok) return say(m, 'bad', 'اكتب اسم حسابك على تيك توك.');
-    const b = $('goTrial'); b.disabled = true; say(m, '', 'ثانية...');
+    if (tiktok.length < 2) return say(m, 'bad', 'اكتب اسم حسابك على تيك توك.');
+    const b = $('goTrial'); b.disabled = true; $('resend').disabled = true;
     try {
-      const r = await post({ action: 'trial', deviceId: dev, name, phone, tiktok, email: $('email').value.trim(), version: 'site' });
-      if (!r || r.ok !== true) return say(m, 'bad', ERR[r && r.error] || 'حصلت مشكلة. جرّب تاني، ولو اتكررت كلّمنا واتساب (الرابط تحت).');
+      if (!gToken && (resend || !codeFor)) return await askCode(m, dev, email);
+      if (!gToken && !/^\d{6}$/.test(code)) return say(m, 'bad', 'اكتب الكود اللي وصلك (6 أرقام).');
+      say(m, '', 'ثانية...');
+      const r = await post(Object.assign({ action: 'signup', deviceId: dev, name, phone, tiktok, version: 'site' }, gToken ? { gtoken: gToken } : { email, code }));
+      if (!r || r.ok !== true) { if (r && r.error === 'google_again') setGoogle('', '', ''); return say(m, 'bad', ERR[r && r.error] || 'حصلت مشكلة. جرّب تاني، ولو اتكررت كلّمنا واتساب (الرابط تحت).'); }
       const st = statusOf(r);
-      if (st === 'trial') return done('تمام! التجربة بدأت', 'ارجع للبرنامج، هيفتح لوحده خلال ثواني. لو ما فتحش، دوس "تحقق تاني" في نافذة البرنامج. استمتع بـ 14 يوم مجانًا.');
-      if (st === 'active') return done('جهازك مفعّل أصلًا', 'ارجع للبرنامج، هيفتح لوحده.');
-      if (st === 'expired') { say(m, 'bad', 'التجربة المجانية اتستخدمت على الكمبيوتر ده قبل كده.', 'لو عاوز تكمّل، اشترك من الصفحة الرئيسية، وبعدها اضغط "دفعت؟" فوق.'); return; }
-      if (st === 'transferred') { say(m, 'bad', 'ترخيص الكمبيوتر ده اتنقل لكمبيوتر تاني.', 'لو ده غلط، كلّمنا واتساب.'); return; }
-      if (st === 'blocked') { say(m, 'bad', 'الجهاز ده موقوف.', 'كلّمنا واتساب.'); return; }
+      if (st === 'trial') return done('تمام! اتسجّلت', 'ارجع للبرنامج، هيكمّل لوحده خلال ثواني. لو ما كملش، دوس "تحقق تاني" في شاشته.');
+      if (st === 'active') return done('تمام! بياناتك اتسجّلت', 'اشتراكك شغال. ارجع للبرنامج وكمّل.');
+      if (st === 'expired') return say(m, 'ok', 'بياناتك اتسجّلت، والتجربة المجانية بتاعتك خلصت قبل كده.', 'البرنامج هيفتح بالجزء المجاني. ' + 'لو عاوز تكمّل، اشترك من الصفحة الرئيسية، وبعدها اضغط "دفعت؟" فوق.');
+      if (st === 'transferred') return say(m, 'bad', 'ترخيص الكمبيوتر ده اتنقل لكمبيوتر تاني.', 'لو ده غلط، كلّمنا واتساب.');
+      if (st === 'blocked') return say(m, 'bad', 'الجهاز ده موقوف.', 'كلّمنا واتساب.');
       say(m, 'bad', 'حصلت مشكلة. جرّب تاني، ولو اتكررت كلّمنا واتساب (الرابط تحت).');
     } catch (err) {
       say(m, 'bad', 'مش قادرين نوصل للخدمة.', 'اتأكد من النت وجرّب تاني.');
-    } finally { b.disabled = false; }
-  });
+    } finally { b.disabled = false; $('resend').disabled = false; }
+  }
+  $('fTrial').addEventListener('submit', (e) => { e.preventDefault(); if (!$('goTrial').disabled) trial(false); });
+  $('resend').addEventListener('click', () => trial(true));
 
   $('fPaid').addEventListener('submit', async (e) => {
     e.preventDefault();
     const m = $('mPaid');
     const dev = $('dev2').value.trim().toUpperCase();
     if (!DEV_RE.test(dev)) return say(m, 'bad', 'كود الجهاز مش صحيح.', 'انسخه من البرنامج زي ما هو.');
+    const phone2 = digits($('phone2').value).replace(/[^0-9+]/g, '');
+    if (phone2.replace(/\D/g, '').length < 8) return say(m, 'bad', 'اكتب رقم الواتساب.', 'عشان نكلّمك لو احتجنا نتأكد من التحويل.');
     const b = $('goPaid'); b.disabled = true; say(m, '', 'ثانية...');
     try {
-      const r = await post({ action: 'paid', deviceId: dev, plan: $('plan').value, method: $('method').value, ref: $('ref').value.trim() });
+      const r = await post({ action: 'paid', deviceId: dev, plan: $('plan').value, method: $('method').value, ref: $('ref').value.trim(), phone: phone2, name: $('name2').value.trim() });
       if (!r || r.ok !== true) return say(m, 'bad', ERR[r && r.error] || 'حصلت مشكلة. جرّب تاني، ولو اتكررت كلّمنا واتساب (الرابط تحت).');
       done('وصلنا! 🙌', 'هنراجع التحويل ونفعّل جهازك في أسرع وقت. البرنامج هيفتح لوحده أول ما يتفعّل (أو دوس "تحقق تاني" في نافذة البرنامج).');
     } catch (err) {
