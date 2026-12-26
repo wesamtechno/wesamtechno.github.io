@@ -176,7 +176,7 @@ html.has3d .card, html.has3d .steps li, html.has3d details { background: rgba(14
       <div class="card reveal"><div class="ic">♪</div><h3>المزيكا</h3><p>شغّل ووقّف واللي بعده، واسم الأغنية وصورتها بيظهروا على الزرار.</p></div>
       <div class="card reveal"><div class="ic">🧩</div><h3>صفحة لأي برنامج</h3><p>اختار البرنامج وسجّل اختصاراته من الكيبورد، أو خد الزراير الجاهزة. والصفحة بتفتح لوحدها لما البرنامج يبقى قدامك.</p></div>
       <div class="card reveal"><div class="ic">🎬</div><h3>برنامج البث</h3><p>كل مشاهدك بأساميها. غيّر المشهد، واظهر أو اخفي أي مصدر، وشغّل فلتر لمدة ويرجع لوحده.</p></div>
-      <div class="card reveal"><div class="ic">👏</div><h3>لوحة أصوات</h3><p>تصفيق، جمهور، طبول تشويق وأكتر، وتقدر تضيف أصواتك. دوسة تشغّل ودوسة تانية توقّف.</p></div>
+      <div class="card reveal"><div class="ic">👏</div><h3>لوحة أصوات</h3><p>116 صوت جاهز: تصفيق، ضحك، زومبي، انفجارات، وزرار «توووت». وتقدر تضيف أصواتك.</p></div>
       <div class="card reveal"><div class="ic">🎮</div><h3>فولدر ألعابك</h3><p>بيلاقي ألعابك لوحده، وتشغّل اللعبة بدوسة من الموبايل.</p></div>
       <div class="card reveal"><div class="ic">⏱</div><h3>تايمر وعدّاد</h3><p>تايمر، ساعة إيقاف، عدّاد، وزرار بيعمل كذا حاجة ورا بعض.</p></div>
       <div class="card reveal"><div class="ic">💡</div><h3>إضاءة البيت</h3><p>نوّر وطفّي إضاءتك الذكية من نفس الزراير.</p></div>
@@ -187,10 +187,10 @@ html.has3d .card, html.has3d .steps li, html.has3d details { background: rgba(14
 
 <section class="block" id="new">
   <div class="wrap">
-    <h2 class="reveal">الجديد: لوحة أصوات وشكل رأس السنة</h2>
-    <p class="sub reveal">شغّل التصفيق في وقته، ولبّس زرايرك تلج وشجرة كريسماس.</p>
+    <h2 class="reveal">الجديد: 116 صوت وشكل رأس السنة</h2>
+    <p class="sub reveal">تصفيق وضحك ورعب وزومبي بدوسة، وزرايرك تلبس تلج وشجرة كريسماس.</p>
     <div class="split">
-      <div class="shot reveal"><img src="media/deck-sounds.webp" alt="لوحة الأصوات في Weso Deck" loading="lazy" width="1180" height="820"></div>
+      <div class="shot reveal"><img src="media/deck-sounds.webp?v=7" alt="لوحة الأصوات في Weso Deck" loading="lazy" width="1180" height="820"></div>
       <div class="shot reveal"><img src="media/deck-xmas.webp" alt="شكل رأس السنة في Weso Deck" loading="lazy" width="1180" height="820"></div>
     </div>
   </div>
@@ -256,7 +256,7 @@ html.has3d .card, html.has3d .steps li, html.has3d details { background: rgba(14
 <footer><div class="wrap"><span>© Weso Gaming · Weso Deck</span><span><a href="../">Weso Live Studio</a> · <a href="mailto:support@weso.live" class="ltr">support@weso.live</a></span></div></footer>
 
 <script>
-const DECK_URL = 'https://github.com/wesamtechno/wesamtechno.github.io/releases/download/deck-v0.6.0/WesoDeck-Setup.exe';
+const DECK_URL = 'https://github.com/wesamtechno/wesamtechno.github.io/releases/download/deck-v0.7.0/WesoDeck-Setup.exe';
 document.querySelectorAll('.dl').forEach((a) => { a.href = DECK_URL; });
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
