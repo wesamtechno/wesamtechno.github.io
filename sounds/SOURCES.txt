@@ -1,0 +1,116 @@
+All files: CC0 1.0 (public domain). Trimmed and levelled.
+clap.mp3  https://bigsoundbank.com sound 2363
+clap_mid.mp3  https://bigsoundbank.com sound 0019
+clap_big.mp3  https://bigsoundbank.com sound 0021
+clap_bar.mp3  https://bigsoundbank.com sound 2479
+cheer.mp3  https://bigsoundbank.com sound 0237
+cheer2.mp3  https://bigsoundbank.com sound 0236
+wow.mp3  https://freesound.org/s/397317/
+aah.mp3  https://freesound.org/s/324896/
+surprise.mp3  https://bigsoundbank.com sound 3534
+boo.mp3  https://freesound.org/s/264378/
+boo2.mp3  https://freesound.org/s/324893/
+boo3.mp3  https://freesound.org/s/353925/
+laugh.mp3  https://bigsoundbank.com sound 0490
+laugh_kids.mp3  https://bigsoundbank.com sound 1660
+laugh_hi.mp3  https://bigsoundbank.com sound 0489
+laugh_mad.mp3  https://bigsoundbank.com sound 2093
+badumtss.mp3  https://bigsoundbank.com sound 0433
+joke2.mp3  https://bigsoundbank.com sound 2409
+joke3.mp3  https://bigsoundbank.com sound 2410
+joke4.mp3  https://bigsoundbank.com sound 2412
+sad.mp3  https://freesound.org/s/175409/
+sad2.mp3  https://freesound.org/s/362206/
+burp.mp3  https://bigsoundbank.com sound 1707
+fart.mp3  https://bigsoundbank.com sound 0241
+slap.mp3  https://bigsoundbank.com sound 0597
+baby.mp3  https://bigsoundbank.com sound 0233
+snore.mp3  https://bigsoundbank.com sound 0170
+scream.mp3  https://bigsoundbank.com sound 0477
+drumroll.mp3  https://bigsoundbank.com sound 2402
+drumroll2.mp3  https://bigsoundbank.com sound 2406
+airhorn.mp3  https://bigsoundbank.com sound 1832
+airhorn2.mp3  https://bigsoundbank.com sound 1830
+party.mp3  https://bigsoundbank.com sound 1555
+gong.mp3  https://bigsoundbank.com sound 1483
+siren.mp3  https://bigsoundbank.com sound 1464
+countdown.mp3  https://bigsoundbank.com sound 2945
+whoosh.mp3  https://bigsoundbank.com sound 1796
+correct.mp3  https://freesound.org/s/528957/
+correct2.mp3  https://freesound.org/s/610703/
+wrong.mp3  https://bigsoundbank.com sound 1685
+idea.mp3  https://bigsoundbank.com sound 1398
+idea2.mp3  https://bigsoundbank.com sound 1399
+magic.mp3  https://bigsoundbank.com sound 2079
+beep.mp3  https://bigsoundbank.com sound 1417
+coins.mp3  https://bigsoundbank.com sound 0193
+camera.mp3  https://bigsoundbank.com sound 2394
+punch.mp3  https://bigsoundbank.com sound 2460
+glass.mp3  https://bigsoundbank.com sound 0148
+thunder.mp3  https://bigsoundbank.com sound 2718
+ghost.mp3  https://bigsoundbank.com sound 2047
+door.mp3  https://bigsoundbank.com sound 3205
+heart.mp3  https://bigsoundbank.com sound 0218
+evil.mp3  https://bigsoundbank.com sound 0475
+crickets.mp3  https://bigsoundbank.com sound 1020
+cat.mp3  https://bigsoundbank.com sound 1890
+dog.mp3  https://bigsoundbank.com sound 2954
+rooster.mp3  https://bigsoundbank.com sound 0440
+donkey.mp3  https://bigsoundbank.com sound 1549
+sheep.mp3  https://bigsoundbank.com sound 2343
+santa.mp3  https://bigsoundbank.com sound 2077
+bells.mp3  https://bigsoundbank.com sound 1124
+beep_censor.mp3, beep_hold.mp3  made by us (1 kHz tone)
+scream_w1.mp3  https://freesound.org/s/333832/
+scream_w2.mp3  https://freesound.org/s/320740/
+scream_w3.mp3  https://freesound.org/s/400183/
+scream_w4.mp3  https://freesound.org/s/169811/
+scream_w5.mp3  https://freesound.org/s/485802/
+scream_w6.mp3  https://freesound.org/s/618112/
+scream_s.mp3  https://freesound.org/s/219856/
+scream_m1.mp3  https://freesound.org/s/169628/
+scream_m2.mp3  https://freesound.org/s/219719/
+scream_m3.mp3  https://freesound.org/s/221544/
+scream_g1.mp3  https://freesound.org/s/352508/
+scream_g2.mp3  https://freesound.org/s/469141/
+zombie1.mp3  https://freesound.org/s/213509/
+zombie2.mp3  https://freesound.org/s/133974/
+zombie3.mp3  https://freesound.org/s/323819/
+zombie4.mp3  https://freesound.org/s/245223/
+zombie5.mp3  https://freesound.org/s/221688/
+zombie6.mp3  https://freesound.org/s/614674/
+zombie7.mp3  https://freesound.org/s/554936/
+zombie8.mp3  https://freesound.org/s/193759/
+zombie9.mp3  https://freesound.org/s/179345/
+zombie10.mp3  https://freesound.org/s/435651/
+zombie_eat.mp3  https://freesound.org/s/155973/
+boom1.mp3  https://freesound.org/s/235968/
+boom2.mp3  https://freesound.org/s/189779/
+boom3.mp3  https://freesound.org/s/587193/
+boom4.mp3  https://freesound.org/s/372086/
+boom5.mp3  https://freesound.org/s/255111/
+boom6.mp3  https://freesound.org/s/398283/
+boom7.mp3  https://freesound.org/s/523365/
+boom8.mp3  https://freesound.org/s/165911/
+boom9.mp3  https://freesound.org/s/136765/
+monster1.mp3  https://freesound.org/s/398908/
+monster2.mp3  https://freesound.org/s/320345/
+monster3.mp3  https://freesound.org/s/145729/
+monster4.mp3  https://freesound.org/s/444445/
+monster5.mp3  Horror Sound Pack by phlegmlee (itch.io)
+scare1.mp3  https://freesound.org/s/341670/
+scare2.mp3  https://freesound.org/s/491210/
+scare3.mp3  https://freesound.org/s/366168/
+scare4.mp3  https://freesound.org/s/712416/
+scare5.mp3  https://freesound.org/s/192672/
+scare6.mp3  Horror Sound Pack by phlegmlee (itch.io)
+scare7.mp3  Horror Sound Pack by phlegmlee (itch.io)
+scare8.mp3  Horror Sound Pack by phlegmlee (itch.io)
+scare9.mp3  Horror Sound Pack by phlegmlee (itch.io)
+evil2.mp3  https://freesound.org/s/169826/
+witch.mp3  https://freesound.org/s/237984/
+whisper.mp3  https://freesound.org/s/234044/
+eerie.mp3  Horror Sound Pack by phlegmlee (itch.io)
+kiss1.mp3  https://freesound.org/s/179303/
+kiss2.mp3  https://freesound.org/s/536335/
+kiss3.mp3  https://freesound.org/s/444493/
