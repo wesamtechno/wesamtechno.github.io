@@ -1,0 +1,9 @@
+version: 0.9.0
+files:
+  - url: https://github.com/wesamtechno/wesamtechno.github.io/releases/download/deck-v0.9.0/WesoDeck-Setup.exe
+    sha512: o5O/vweHe7I2tJvaWTOOtq+DUUBiIAUVzNvguLR38iD8Vr26sCdWWXckd53FoGgPj+0POq754aFnUUr7KrEToA==
+    size: 117124294
+path: https://github.com/wesamtechno/wesamtechno.github.io/releases/download/deck-v0.9.0/WesoDeck-Setup.exe
+sha512: o5O/vweHe7I2tJvaWTOOtq+DUUBiIAUVzNvguLR38iD8Vr26sCdWWXckd53FoGgPj+0POq754aFnUUr7KrEToA==
+releaseDate: '2026-12-29T17:42:27.806Z'
+releaseNotes: "• الكمبيوتر والتابلت والموبايل يمشوا مع بعض: اللي تفتحه على واحد يفتح على الباقي. والدبوس يثبّت الجهاز على صفحته.\n• رجوع والرئيسية واللي بعدها في مكان ثابت في نص الشريط اللي تحت.\n• الأصوات كلها في زرار واحد: المؤثرات والميكسر وصوت البرامج.\n• دوسة واحدة على أي برنامج تفتحه وتفتح صفحته.\n• زرار «فضّي كل حاجة» في الإعدادات، ومعاه نسخة ترجع لها."
