@@ -1,9 +1,9 @@
-version: 0.9.0
+version: 0.9.1
 files:
-  - url: https://github.com/wesamtechno/wesamtechno.github.io/releases/download/deck-v0.9.0/WesoDeck-Setup.exe
-    sha512: o5O/vweHe7I2tJvaWTOOtq+DUUBiIAUVzNvguLR38iD8Vr26sCdWWXckd53FoGgPj+0POq754aFnUUr7KrEToA==
-    size: 117124294
-path: https://github.com/wesamtechno/wesamtechno.github.io/releases/download/deck-v0.9.0/WesoDeck-Setup.exe
-sha512: o5O/vweHe7I2tJvaWTOOtq+DUUBiIAUVzNvguLR38iD8Vr26sCdWWXckd53FoGgPj+0POq754aFnUUr7KrEToA==
-releaseDate: '2026-12-29T17:42:27.806Z'
-releaseNotes: "• الكمبيوتر والتابلت والموبايل يمشوا مع بعض: اللي تفتحه على واحد يفتح على الباقي. والدبوس يثبّت الجهاز على صفحته.\n• رجوع والرئيسية واللي بعدها في مكان ثابت في نص الشريط اللي تحت.\n• الأصوات كلها في زرار واحد: المؤثرات والميكسر وصوت البرامج.\n• دوسة واحدة على أي برنامج تفتحه وتفتح صفحته.\n• زرار «فضّي كل حاجة» في الإعدادات، ومعاه نسخة ترجع لها."
+  - url: https://github.com/wesamtechno/wesamtechno.github.io/releases/download/deck-v0.9.1/WesoDeck-Setup.exe
+    sha512: 44TUauJ3CO3qb1QoyVzOMdf0DZUgvfS//cVh4gAZMqk9Y8Lr9sn6cTA4XASoi9qc3Q2xERbxFIa40dG4HTl1MA==
+    size: 117125524
+path: https://github.com/wesamtechno/wesamtechno.github.io/releases/download/deck-v0.9.1/WesoDeck-Setup.exe
+sha512: 44TUauJ3CO3qb1QoyVzOMdf0DZUgvfS//cVh4gAZMqk9Y8Lr9sn6cTA4XASoi9qc3Q2xERbxFIa40dG4HTl1MA==
+releaseDate: '2026-12-29T22:40:57.808Z'
+releaseNotes: "• صفحة OBS: دوسة على أي مصدر تظهره أو تخفيه، وضغطة طويلة تفتح الصوت والفلاتر بتاعته.\n• وإنت لايف الصفحة بتفضل ثابتة مهما فتحت برامج.\n• صفحة اللايف: فيها اللي محتاجه، وبتفتح لوحدها أول ما تبقى لايف.\n• الأزرار اللي فوق بقت في النص."
